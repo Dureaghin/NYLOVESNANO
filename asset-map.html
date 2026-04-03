@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Asset Map — NY Loves Nano</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--blue:#1446A0;--blue-dk:#0D2F6E;--blue-lt:#2E63C8;--gray-50:#F7F8FA;--gray-100:#EEF0F5;--gray-200:#D8DCE8;--gray-400:#8B94A8;--gray-600:#4A5368;--gray-900:#0F1623;--white:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--gray-900);font-family:'Inter',sans-serif;overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--gray-200);transition:box-shadow .3s}
+#nav.shadow{box-shadow:0 4px 24px rgba(20,70,160,.08)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em;color:var(--blue-dk)}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-a{font-size:.75rem;font-weight:500;letter-spacing:.04em;color:var(--gray-600);transition:color .2s;position:relative}
+.nav-a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue);transition:width .25s}
+.nav-a:hover,.nav-a.active{color:var(--blue)}
+.nav-a:hover::after,.nav-a.active::after{width:100%}
+.dd{position:relative}
+.dd-menu{
+  display:none;position:absolute;
+  top:100%;left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--gray-200);border-top:2px solid var(--blue);
+  min-width:220px;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:600;
+  padding:.5rem 0;
+  /* invisible top padding so mouse doesn't escape between trigger and menu */
+  margin-top:0;
+}
+/* invisible bridge fills the gap so hover doesn't break */
+.dd-menu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px;background:transparent}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:.55rem 1.1rem;font-size:.78rem;color:var(--gray-600);transition:background .15s,color .15s}
+.dd-menu a:hover{background:var(--gray-50);color:var(--blue)}
+#mob-menu{max-height:0;overflow:hidden;transition:max-height .35s ease}
+#mob-menu.open{max-height:600px}
+.mob-a{display:block;padding:.7rem 1.5rem;font-size:.8rem;font-weight:500;color:var(--gray-600);border-bottom:1px solid var(--gray-100)}
+.mob-a:hover,.mob-a.active{color:var(--blue);background:var(--gray-50)}
+
+/* BUTTONS */
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.4rem;transition:all .22s;cursor:pointer;border:none}
+.btn-blue{background:var(--blue);color:#fff;padding:.65rem 1.5rem}
+.btn-blue:hover{background:var(--blue-lt)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid var(--blue);padding:.6rem 1.4rem}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.btn-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:.6rem 1.4rem}
+.btn-white:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* PAGE HEADER */
+.ph{background:var(--blue-dk);padding:6rem 1.5rem 4.5rem;position:relative;overflow:hidden;margin-top:60px}
+.ph::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.ph-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-lt),transparent)}
+.ph-inner{position:relative;max-width:1280px;margin:0 auto}
+.ph-tag{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem}
+.ph-tag::before{content:'';width:16px;height:1.5px;background:var(--blue-lt);flex-shrink:0}
+.ph-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(3rem,7vw,6rem)}
+.ph-sub{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.75;font-weight:300;margin-top:1rem;max-width:520px}
+.ph-wm{position:absolute;right:-1%;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(100px,16vw,240px);line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;letter-spacing:-.04em}
+
+/* SECTIONS */
+.section{padding:5rem 1.5rem}
+.section-sm{padding:3rem 1.5rem}
+.section-gray{background:var(--gray-50)}
+.inner{max-width:1280px;margin:0 auto}
+
+/* TYPE */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'';width:18px;height:1.5px;background:var(--blue);flex-shrink:0}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.0;text-transform:uppercase;color:var(--gray-900);font-size:clamp(2.2rem,4vw,3.6rem)}
+.sec-h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--gray-900);font-size:1.25rem}
+.body-text{font-size:.88rem;color:var(--gray-600);line-height:1.8;font-weight:300}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--gray-200);transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 10px 36px rgba(20,70,160,.1);transform:translateY(-3px)}
+.card-top{border-top:2px solid var(--blue)}
+.card-top:hover{border-top-color:var(--blue-lt)}
+
+/* QUOTE */
+.q-card{border-left:3px solid var(--blue);background:var(--gray-50);padding:2rem}
+.q-mark{font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;line-height:.75;color:var(--blue);opacity:.15}
+
+/* PARTNER */
+.prt{border:1px solid var(--gray-200);background:#fff;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;transition:border-color .2s,box-shadow .2s}
+.prt:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(20,70,160,.08)}
+.prt img{max-height:44px;max-width:120px;object-fit:contain;filter:grayscale(1);opacity:.5;transition:filter .25s,opacity .25s}
+.prt:hover img{filter:grayscale(0);opacity:1}
+
+/* CTA BAND */
+.cta-band{background:var(--blue-dk);position:relative;overflow:hidden;padding:5rem 1.5rem}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(2.4rem,5vw,4.2rem)}
+
+/* FOOTER */
+footer{background:var(--gray-900);padding:4rem 1.5rem 2rem}
+.ft-inner{max-width:1280px;margin:0 auto}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;display:inline-block;margin-bottom:1rem}
+.ft-logo span{color:var(--blue-lt)}
+.ft-h{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:.85rem}
+.ft-a{font-size:.82rem;color:rgba(255,255,255,.38);display:block;line-height:2.1;transition:color .2s}
+.ft-a:hover{color:#fff}
+
+/* CHIPS */
+.chip{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600)}
+
+/* TIMELINE */
+.tl-wrap{position:relative;padding-left:2rem}
+.tl-rail{position:absolute;left:0;top:4px;bottom:4px;width:2px;background:var(--gray-200)}
+.tl-dot{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl-year{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--blue);letter-spacing:-.01em;line-height:1}
+
+/* EVENT CARD */
+.ev-card{background:#fff;border:1px solid var(--gray-200);display:flex;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.ev-card:hover{box-shadow:0 8px 28px rgba(20,70,160,.1);transform:translateY(-2px)}
+.ev-date-block{background:var(--blue);color:#fff;padding:1.25rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;flex-shrink:0}
+.ev-month{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.ev-day{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1}
+.ev-yr{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:600;opacity:.6;margin-top:.15rem}
+
+/* TABS */
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.2rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s}
+.tab-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* STAT NUMBER */
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--blue-dk);line-height:1}
+.big-num .u{color:var(--blue)}
+.num-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-400);margin-top:.2rem}
+
+/* REGION */
+.region-pill{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s;flex-shrink:0}
+.region-pill.active,.region-pill:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:768px){.ph{padding:4rem 1.25rem 3rem}.section{padding:3.5rem 1.25rem}.cta-band{padding:3.5rem 1.25rem}}
+
+.mob-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.mob-btn span{display:block;width:22px;height:1.5px;background:var(--gray-900);transition:all .3s}
+@media(max-width:900px){.mob-btn{display:flex}}
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:900px){.grid-2col{grid-template-columns:1fr!important}}
+
+.am-header{background:var(--blue-dk);padding:1rem 1.25rem;border-bottom:2px solid var(--blue-lt);position:relative;overflow:hidden;margin-top:60px}
+.am-header::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.am-toolbar{background:#fff;border-bottom:1px solid var(--gray-200);padding:.55rem 1.25rem;display:flex;align-items:center;gap:.5rem;overflow-x:auto;scrollbar-width:none}
+.am-toolbar::-webkit-scrollbar{display:none}
+.pill{font-family:'Barlow Condensed',sans-serif;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .16s;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:.38rem;user-select:none}
+.pill:hover{border-color:var(--blue);color:var(--blue)}.pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}.pill.active .dot{background:rgba(255,255,255,.7)!important}
+.am-body{display:flex;flex:1;min-height:0;position:relative}
+.am-sidebar{width:280px;flex-shrink:0;background:var(--gray-50);border-right:1px solid var(--gray-200);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:900px){.am-sidebar{display:none}}
+.sb-head{padding:.85rem 1rem;border-bottom:1px solid var(--gray-200);background:#fff;flex-shrink:0}
+.sb-scroll{flex:1;overflow-y:auto;padding:.6rem;scrollbar-width:thin;scrollbar-color:var(--gray-200) transparent}
+.asset-row{display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .7rem;background:#fff;border:1px solid var(--gray-200);margin-bottom:.3rem;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s;text-decoration:none;color:inherit}
+.asset-row:hover{border-color:var(--blue);box-shadow:0 3px 12px rgba(20,70,160,.1);transform:translateX(2px)}
+.ar-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.ar-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;color:var(--gray-900);line-height:1.2}
+.ar-meta{font-size:.68rem;color:var(--gray-400);margin-top:.2rem}
+.ar-tag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.1rem .4rem;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600);margin:.2rem .2rem 0 0}
+.sb-section{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-400);padding:.6rem .4rem .3rem}
+.sb-leg{padding:.7rem 1rem;border-top:1px solid var(--gray-200);background:#fff;flex-shrink:0}
+.leg-row{display:flex;align-items:center;gap:.45rem;margin-bottom:.28rem}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.site-btn{display:flex;align-items:center;gap:1rem;padding:.9rem .8rem;background:#fff;border:1px solid var(--gray-200);border-left:3px solid var(--blue);margin-bottom:.3rem;text-decoration:none;transition:box-shadow .2s,transform .2s}
+.site-btn:hover{box-shadow:0 4px 14px rgba(20,70,160,.1);transform:translateX(2px)}
+.am-area{flex:1;position:relative;min-width:0}
+#map{position:absolute;inset:0}
+.map-loading{position:absolute;inset:0;background:var(--gray-50);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;z-index:10;transition:opacity .5s}
+.map-loading.gone{opacity:0;pointer-events:none}
+.lbar{width:200px;height:2px;background:var(--gray-200);border-radius:1px;overflow:hidden}
+.lbar-fill{height:100%;background:var(--blue);border-radius:1px;animation:load 3s ease forwards}
+@keyframes load{0%{width:0}50%{width:70%}85%{width:90%}100%{width:100%}}
+.exp-btn{position:absolute;top:.75rem;right:.75rem;z-index:30;background:#fff;border:1px solid var(--gray-200);padding:.45rem .8rem;font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);cursor:pointer;display:flex;align-items:center;gap:.35rem;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:background .2s,color .2s;text-decoration:none}
+.exp-btn:hover{background:var(--blue);color:#fff}
+.am-stats{background:var(--gray-900);flex-shrink:0}
+.s-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.8rem;color:#fff;letter-spacing:-.01em}
+.s-unit{color:var(--blue-lt)}
+.s-lbl{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.1rem;font-family:'Barlow Condensed',sans-serif}
+/* Leaflet popup */
+.leaflet-popup-content-wrapper{border-radius:0!important;font-family:'Inter',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.14)!important;border:1px solid var(--gray-200);padding:0!important}
+.leaflet-popup-content{margin:0!important}
+.leaflet-popup-tip{background:#fff!important}
+.leaflet-popup-close-button{color:var(--gray-400)!important;font-size:18px!important;right:8px!important;top:6px!important}
+.popup-inner{padding:1rem 1.1rem;min-width:200px;max-width:240px}
+.popup-cat{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-400);margin-bottom:.25rem}
+.popup-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em;color:var(--gray-900);line-height:1.1;margin-bottom:.4rem}
+.popup-loc{font-size:.72rem;color:var(--gray-400);display:flex;align-items:center;gap:.3rem;margin-bottom:.5rem}
+.popup-desc{font-size:.78rem;color:var(--gray-600);line-height:1.6;margin-bottom:.6rem}
+.popup-tags{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:.65rem}
+.popup-tag{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.12rem .45rem;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600)}
+.popup-link{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);text-decoration:none;display:block;border-top:1px solid var(--gray-100);padding-top:.55rem;margin-top:.1rem;transition:color .2s}
+.popup-link:hover{color:var(--blue-lt)}
+.custom-marker{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.22);color:#fff;cursor:pointer;transition:transform .15s}
+.custom-marker:hover{transform:scale(1.15)}
+
+html,body{height:100%;overflow:hidden;display:flex;flex-direction:column}
+body{font-family:'Inter',sans-serif}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE-FIRST RESPONSIVE — GLOBAL
+═══════════════════════════════════════════════════ */
+
+/* Utility responsive classes used inline */
+.r-2col  { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.r-3col  { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.r-4col  { display:grid; grid-template-columns:repeat(4,1fr); }
+.r-cta   { display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center; }
+.r-hero-sub { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:end; max-width:900px; }
+
+/* NAV — already hidden via .nav-links at 900px */
+.nav-links { display:flex; }
+
+/* Prevent horizontal scroll on all pages */
+html, body { max-width:100%; overflow-x:hidden; }
+
+/* ── BREAKPOINT: tablet 900px ── */
+@media (max-width:900px) {
+  /* nav */
+  .nav-links { display:none !important; }
+  .mob-btn   { display:flex !important; }
+
+  /* two-col → one-col */
+  .r-2col   { grid-template-columns:1fr !important; gap:2.5rem !important; }
+  .r-cta    { grid-template-columns:1fr !important; gap:2rem !important; }
+  .r-hero-sub { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .grid-2col  { grid-template-columns:1fr !important; gap:2.5rem !important; }
+
+  /* CTA band button column stacks */
+  .cta-band .inner { grid-template-columns:1fr !important; }
+
+  /* page header reduce padding */
+  .ph { padding:4rem 1.25rem 3rem !important; }
+
+  /* sections reduce padding */
+  .section  { padding:3.5rem 1.25rem !important; }
+  .section-sm { padding:2rem 1.25rem !important; }
+  .cta-band { padding:3.5rem 1.25rem !important; }
+
+  /* industry leaders */
+  .il-header { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .il-footer { flex-direction:column !important; align-items:flex-start !important; }
+}
+
+/* ── BREAKPOINT: mobile 640px ── */
+@media (max-width:640px) {
+  /* 3-col → 1-col */
+  .r-3col { grid-template-columns:1fr !important; }
+
+  /* 4-col stats → 2×2 */
+  .r-4col { grid-template-columns:1fr 1fr !important; }
+
+  /* site cards: 4-col → 2-col (staggered offsets intentionally removed) */
+  .r-sites { grid-template-columns:1fr 1fr !important; }
+  .r-sites > *[style*="margin-top:1.5rem"] { margin-top:0 !important; }
+
+  /* hero title */
+  .hero-title { font-size:clamp(3rem,12vw,5rem) !important; }
+
+  /* featured event grid collapses */
+  .feat-event { grid-template-columns:1fr !important; }
+
+  /* hide watermark on mobile */
+  .hero-wm, .ph-wm, .sh-wm, .sh-num, .shwm, .shn { display:none !important; }
+
+  /* timeline: already handled by tl-outer rules, reinforce */
+  .tl-outer .tl-spine { left:16px; }
+  .tl-item { grid-template-columns:36px 1fr !important; }
+  .tl-spacer { display:none !important; }
+  .tl-dot { margin:1.2rem 0 0 !important; }
+
+  /* industry leaders grid: 1-col on small mobile */
+  .il-grid { background:transparent !important; gap:1px; }
+  .il-grid .il-card { border-bottom:1px solid var(--gray-200); }
+
+  /* partner logo grid 2-col */
+  .r-partners { grid-template-columns:repeat(2,1fr) !important; }
+
+  /* footer grid already auto-fit, just ensure padding */
+  footer { padding:3rem 1.25rem 1.5rem !important; }
+
+  /* button full-width in CTA */
+  .cta-band .btn { width:100%; justify-content:center; }
+
+  /* value cards already auto-fit, reduce gap */
+  .section { padding:2.5rem 1rem !important; }
+  .inner   { padding:0 !important; }
+
+  /* nav inner padding */
+  .nav-inner { padding:0 1rem !important; }
+}
+
+/* ── BREAKPOINT: small mobile 400px ── */
+@media (max-width:400px) {
+  .r-4col { grid-template-columns:1fr !important; }
+  .r-sites { grid-template-columns:1fr !important; }
+  .hero-title { font-size:clamp(2.6rem,11vw,4rem) !important; }
+  .shtitle { font-size:clamp(2.2rem,9vw,3.5rem) !important; }
+}
+
+/* Asset map mobile */
+@media(max-width:900px){
+  .am-sidebar{display:none!important}
+  .am-body{flex-direction:column}
+  #map{position:relative!important;height:60vh!important;min-height:320px}
+  .am-area{flex:none!important;height:60vh!important;min-height:320px}
+  .am-stats .r-4col{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:640px){
+  .am-header .hdr-stats{display:none}
+  .am-stats .r-4col{grid-template-columns:1fr 1fr!important}
+  .am-toolbar{padding:.4rem .75rem}
+  .pill{font-size:.68rem;padding:.25rem .65rem}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">NY<span>LOVES</span>NANO</a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-a">About</a>
+    <a href="partners.html" class="nav-a">Partners</a>
+    <a href="explore.html" class="nav-a">Explore NY</a>
+    <a href="events.html" class="nav-a">Events</a>
+    <div class="dd">
+      <a href="#" class="nav-a">Sites <svg style="width:10px;height:10px;display:inline;vertical-align:middle;opacity:.55" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+      <div class="dd-menu">
+        <a href="site-luther-forest.html">Luther Forest Technology Campus</a>
+        <a href="site-marcy.html">Marcy Nanocenter</a>
+        <a href="site-white-pine.html">White Pine Commerce Park</a>
+        <a href="site-wny-stamp.html">WNY STAMP</a>
+      </div>
+    </div>
+    <a href="asset-map.html" class="nav-a">Asset Map</a>
+    <a href="#" data-contact="email" class="btn btn-blue" style="margin-left:.5rem">Contact &#8594;</a>
+  </div>
+  <button id="mob-btn" class="mob-btn" aria-label="Menu"><span id="mb1"></span><span id="mb2"></span><span id="mb3"></span></button>
+</div>
+<div id="mob-menu">
+  <a href="about.html" class="mob-a">About</a>
+  <a href="partners.html" class="mob-a">Partners</a>
+  <a href="explore.html" class="mob-a">Explore NY</a>
+  <a href="events.html" class="mob-a">Events</a>
+  <div style="padding:.4rem 1.5rem .1rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8B94A8">Sites</div>
+  <a href="site-luther-forest.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Luther Forest</a>
+  <a href="site-marcy.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Marcy Nanocenter</a>
+  <a href="site-white-pine.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">White Pine</a>
+  <a href="site-wny-stamp.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">WNY STAMP</a>
+  <a href="asset-map.html" class="mob-a">Asset Map</a>
+  <div style="padding:1rem 1.5rem"><a href="#" data-contact="email" class="btn btn-blue" style="width:100%;justify-content:center">Contact &#8594;</a></div>
+</div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="am-header">
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;color:#fff;line-height:1">NY Asset Map</div>
+      <div style="font-size:.7rem;color:rgba(255,255,255,.38);font-weight:300;margin-top:.1rem">New York State Semiconductor &amp; Advanced Technology Ecosystem</div>
+    </div>
+    <div style="display:flex;gap:1.5rem">
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.25rem;color:#fff;line-height:1">4<span style="color:var(--blue-lt)">+</span></div><div style="font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.1rem">Fab Sites</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.25rem;color:#fff;line-height:1">50<span style="color:var(--blue-lt)">+</span></div><div style="font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.1rem">Partners</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.25rem;color:#fff;line-height:1">$150<span style="color:var(--blue-lt)">B</span></div><div style="font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:.1rem">Investment</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER TOOLBAR -->
+<div class="am-toolbar">
+  <span style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-400);white-space:nowrap;flex-shrink:0;margin-right:.25rem">Filter:</span>
+  <button class="pill active" data-cat="all" onclick="filterAssets('all',this)"><span class="dot" style="background:var(--blue)"></span>All Assets</button>
+  <button class="pill" data-cat="sites" onclick="filterAssets('sites',this)"><span class="dot" style="background:#1446A0"></span>Fab Sites</button>
+  <button class="pill" data-cat="research" onclick="filterAssets('research',this)"><span class="dot" style="background:#2E63C8"></span>Research</button>
+  <button class="pill" data-cat="industry" onclick="filterAssets('industry',this)"><span class="dot" style="background:#5B8DEF"></span>Industry</button>
+  <button class="pill" data-cat="workforce" onclick="filterAssets('workforce',this)"><span class="dot" style="background:#8B94A8"></span>Workforce</button>
+  <button class="pill" data-cat="utilities" onclick="filterAssets('utilities',this)"><span class="dot" style="background:#c5cdd9"></span>Utilities</button>
+  <div style="flex:1"></div>
+  <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:var(--gray-400);white-space:nowrap;flex-shrink:0" id="count-lbl"><b id="vis-count" style="color:var(--blue);font-size:.85rem">&#8212;</b> assets shown</span>
+</div>
+
+<!-- MAP + SIDEBAR -->
+<div class="am-body" style="height:calc(100vh - 13rem);min-height:400px">
+  <aside class="am-sidebar">
+    <div class="sb-head">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-900)">Assets</div>
+      <div style="font-size:.68rem;color:var(--gray-400);margin-top:.1rem">Click a row to zoom to location</div>
+    </div>
+    <div class="sb-scroll" id="asset-list"></div>
+    <div id="no-results" style="display:none;padding:1.5rem 1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400)">No assets match this filter.</div>
+    <!-- Key sites -->
+    <div style="padding:.75rem;border-top:1px solid var(--gray-200);background:#fff;flex-shrink:0">
+      <div class="sb-section" style="padding:.25rem 0 .5rem">Key Sites</div>
+      <a href="site-luther-forest.html" class="site-btn"><div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;text-transform:uppercase;color:var(--gray-900)">Luther Forest</div><div style="font-size:.68rem;color:var(--gray-400)">Saratoga Co. · 1,450 ac</div></div><svg style="margin-left:auto;color:var(--blue)" width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="site-marcy.html" class="site-btn"><div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;text-transform:uppercase;color:var(--gray-900)">Marcy Nanocenter</div><div style="font-size:.68rem;color:var(--gray-400)">Oneida Co. · 480 ac</div></div><svg style="margin-left:auto;color:var(--blue)" width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="site-white-pine.html" class="site-btn"><div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;text-transform:uppercase;color:var(--gray-900)">White Pine</div><div style="font-size:.68rem;color:var(--gray-400)">Jefferson Co. · 1,800+ ac</div></div><svg style="margin-left:auto;color:var(--blue)" width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+      <a href="site-wny-stamp.html" class="site-btn"><div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.85rem;text-transform:uppercase;color:var(--gray-900)">WNY STAMP</div><div style="font-size:.68rem;color:var(--gray-400)">Erie Co. · 1,250 ac</div></div><svg style="margin-left:auto;color:var(--blue)" width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+    <!-- Legend -->
+    <div class="sb-leg">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-400);margin-bottom:.5rem">Legend</div>
+      <div class="leg-row"><div class="leg-dot" style="background:#1446A0"></div><span style="font-size:.7rem;color:var(--gray-600)">Fab / Manufacturing Sites</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#2E63C8"></div><span style="font-size:.7rem;color:var(--gray-600)">Research &amp; Academic</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#5B8DEF"></div><span style="font-size:.7rem;color:var(--gray-600)">Industry Partners</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#8B94A8"></div><span style="font-size:.7rem;color:var(--gray-600)">Workforce &amp; Education</span></div>
+      <div class="leg-row"><div class="leg-dot" style="background:#c5cdd9"></div><span style="font-size:.7rem;color:var(--gray-600)">Utilities &amp; Infrastructure</span></div>
+    </div>
+  </aside>
+
+  <!-- MAP -->
+  <div class="am-area">
+    <div class="map-loading" id="map-loading">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-dk)">NY<span style="color:var(--blue)">LOVES</span>NANO</div>
+      <div class="lbar"><div class="lbar-fill"></div></div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-400)">Loading Asset Map</div>
+    </div>
+    <a href="https://fastfacility1.maps.arcgis.com/apps/webappviewer/index.html?id=ed3c86f75f6a499dbc28abba9a934138" target="_blank" class="exp-btn">
+      <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      Full Screen
+    </a>
+    <div id="map"></div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div class="am-stats">
+  <div style="max-width:100%;padding:0 1.25rem">
+    <div class="r-4col" style="border-top:none">
+      <div style="padding:1rem 1.25rem;border-right:1px solid rgba(255,255,255,.06)"><div class="s-num">4<span class="s-unit">+</span></div><div class="s-lbl">Shovel-Ready Sites</div></div>
+      <div style="padding:1rem 1.25rem;border-right:1px solid rgba(255,255,255,.06)"><div class="s-num">5<span class="s-unit">K</span></div><div class="s-lbl">Acres Available</div></div>
+      <div style="padding:1rem 1.25rem;border-right:1px solid rgba(255,255,255,.06)"><div class="s-num">$150<span class="s-unit">B</span></div><div class="s-lbl">Committed Investment</div></div>
+      <div style="padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem"><div><div class="s-num">Top<span class="s-unit"> 3</span></div><div class="s-lbl">Global R&D Hub</div></div><a href="#" data-contact="email" class="btn btn-blue" style="font-size:.78rem;flex-shrink:0">Contact &#8594;</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('shadow',window.scrollY>60);},{passive:true});
+  var mb=document.getElementById('mob-btn'),mm=document.getElementById('mob-menu'),mo=false;
+  if(mb)mb.addEventListener('click',function(){
+    mo=!mo;mm.classList.toggle('open',mo);
+    document.getElementById('mb1').style.transform=mo?'rotate(45deg) translateY(7px)':'';
+    document.getElementById('mb2').style.opacity=mo?'0':'1';
+    document.getElementById('mb3').style.transform=mo?'rotate(-45deg) translateY(-7px)':'';
+  });
+  if(mm)mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    mo=false;mm.classList.remove('open');
+    document.getElementById('mb1').style.transform='';
+    document.getElementById('mb2').style.opacity='1';
+    document.getElementById('mb3').style.transform='';
+  });});
+  document.querySelectorAll('.dd').forEach(function(dd){
+    var t;
+    dd.addEventListener('mouseenter',function(){clearTimeout(t);dd.classList.add('open');});
+    dd.addEventListener('mouseleave',function(){t=setTimeout(function(){dd.classList.remove('open');},120);});
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    if(el.dataset.contact==='email'){el.href='mailto:info@nysedc.org';}
+    if(el.dataset.contact==='phone'){el.href='tel:15184264058';}
+  });
+})();
+</script>
+
+<script>
+// Asset data
+var ASSETS=[
+  {id:1,cat:"sites",name:"Luther Forest Technology Campus",loc:"Saratoga County, NY",lat:43.018,lng:-73.768,desc:"1,450-acre campus hosting GlobalFoundries Fab 8.",tags:["1,450 Acres","Fab-Ready","GlobalFoundries"],url:"site-luther-forest.html"},
+  {id:2,cat:"sites",name:"Marcy Nanocenter",loc:"Oneida County, NY",lat:43.163,lng:-75.259,desc:"480-acre fab-ready campus — home to Wolfspeed SiC.",tags:["480 Acres","Wolfspeed","SiC"],url:"site-marcy.html"},
+  {id:3,cat:"sites",name:"White Pine Commerce Park",loc:"Jefferson County, NY",lat:43.974,lng:-75.912,desc:"1,800+ acre greenfield site with cross-border logistics.",tags:["1,800+ Acres","Greenfield","I-81"],url:"site-white-pine.html"},
+  {id:4,cat:"sites",name:"WNY STAMP",loc:"Erie County, NY",lat:43.052,lng:-78.488,desc:"1,250-acre advanced manufacturing campus in Western NY.",tags:["1,250 Acres","WNY","GCEDC"],url:"site-wny-stamp.html"},
+  {id:5,cat:"research",name:"Albany NanoTech Complex",loc:"Albany, NY",lat:42.686,lng:-73.826,desc:"World-leading semiconductor R&D — home to EUV lithography.",tags:["EUV","SUNY Poly","R&D"],url:"about.html"},
+  {id:6,cat:"research",name:"NY CREATES",loc:"Albany, NY",lat:42.693,lng:-73.830,desc:"Public-benefit R&D partnership managing $14B+ in assets.",tags:["R&D","Public-Private"],url:"partners.html"},
+  {id:7,cat:"research",name:"SUNY Polytechnic Institute",loc:"Albany / Utica, NY",lat:42.690,lng:-73.828,desc:"NY's premier nanotechnology university.",tags:["University","Nano","EE"],url:"about.html"},
+  {id:8,cat:"research",name:"Cornell University Nanoscale Facility",loc:"Ithaca, NY",lat:42.448,lng:-76.480,desc:"NSF-supported NNCI node for fabrication and characterization.",tags:["NNCI","NSF","Cleanroom"],url:"explore.html"},
+  {id:9,cat:"industry",name:"GlobalFoundries Fab 8",loc:"Malta, NY",lat:43.018,lng:-73.768,desc:"14nm/12nm semiconductor fab — most advanced in the Northeast.",tags:["14nm","Fab","CHIPS Act"],url:"site-luther-forest.html"},
+  {id:10,cat:"industry",name:"IBM Research AI Hardware Center",loc:"Albany, NY",lat:42.689,lng:-73.824,desc:"IBM's AI hardware research hub at SUNY Poly.",tags:["AI Hardware","IBM","Research"],url:"about.html"},
+  {id:11,cat:"industry",name:"Applied Materials",loc:"Albany, NY",lat:42.692,lng:-73.827,desc:"Semiconductor materials engineering with major Albany R&D presence.",tags:["Materials","CVD","R&D"],url:"partners.html"},
+  {id:12,cat:"industry",name:"Tokyo Electron (TEL)",loc:"Albany, NY",lat:42.691,lng:-73.825,desc:"Process equipment leader with dedicated Albany research engineers.",tags:["Etch","Deposition","Japan"],url:"partners.html"},
+  {id:13,cat:"industry",name:"Wolfspeed SiC Fab",loc:"Marcy, NY",lat:43.163,lng:-75.262,desc:"World's largest silicon carbide wafer fabrication facility.",tags:["SiC","$3B","EV","Power"],url:"site-marcy.html"},
+  {id:14,cat:"workforce",name:"Hudson Valley Community College",loc:"Troy, NY",lat:42.729,lng:-73.688,desc:"Nanoelectronics technician programs for Luther Forest area employers.",tags:["Technician","AAS","Troy"],url:"explore.html"},
+  {id:15,cat:"workforce",name:"Mohawk Valley Community College",loc:"Utica, NY",lat:43.095,lng:-75.232,desc:"Semiconductor technician programs for Marcy Nanocenter region.",tags:["Technician","Utica","Pipeline"],url:"explore.html"},
+  {id:16,cat:"utilities",name:"National Grid NY",loc:"Albany, NY",lat:42.651,lng:-73.755,desc:"Industrial-scale electricity to semiconductor sites across NY.",tags:["Electric","Industrial","NY"],url:"partners.html"},
+  {id:17,cat:"utilities",name:"Empire State Development",loc:"Albany, NY",lat:42.655,lng:-73.758,desc:"Primary NY economic development agency — CHIPS incentives and grants.",tags:["Incentives","CHIPS","State"],url:"explore.html"},
+];
+
+var CAT_COLOR={sites:"#1446A0",research:"#2E63C8",industry:"#5B8DEF",workforce:"#8B94A8",utilities:"#c5cdd9"};
+var CAT_LABEL={sites:"Fab & Mfg. Sites",research:"Research & Academic",industry:"Industry Partners",workforce:"Workforce",utilities:"Utilities"};
+
+// Init Leaflet map
+var map=L.map('map',{center:[42.9,-75.5],zoom:7,zoomControl:false});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.control.zoom({position:'bottomright'}).addTo(map);
+
+// Hide loader after map tiles load
+map.on('load',function(){setTimeout(function(){var l=document.getElementById('map-loading');if(l){l.classList.add('gone');setTimeout(function(){l.remove();return;},600);}},400);});
+setTimeout(function(){var l=document.getElementById('map-loading');if(l){l.classList.add('gone');setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l);},600);}},3000);
+
+var markerGroup=L.layerGroup().addTo(map);
+var markerMap={};
+
+function makeIcon(color){return L.divIcon({className:'',html:'<div class="custom-marker" style="background:'+color+';border-color:#fff"></div>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-16]});}
+function popupHtml(a){
+  var tagHtml=a.tags.map(function(t){return '<span class="popup-tag">'+t+'</span>';}).join('');
+  var link=a.url?'<a class="popup-link" href="'+a.url+'">View Details &#8594;</a>':'';
+  return '<div class="popup-inner"><div class="popup-cat">'+(CAT_LABEL[a.cat]||a.cat)+'</div><div class="popup-name">'+a.name+'</div><div class="popup-loc">&#128205; '+a.loc+'</div><div class="popup-desc">'+a.desc+'</div><div class="popup-tags">'+tagHtml+'</div>'+link+'</div>';
+}
+
+ASSETS.forEach(function(a){
+  var marker=L.marker([a.lat,a.lng],{icon:makeIcon(CAT_COLOR[a.cat]||'#888')}).bindPopup(popupHtml(a),{maxWidth:260,minWidth:220});
+  markerGroup.addLayer(marker);
+  markerMap[a.id]=marker;
+});
+
+function buildSidebar(assets){
+  var list=document.getElementById('asset-list');
+  var noRes=document.getElementById('no-results');
+  var groups={};
+  assets.forEach(function(a){(groups[a.cat]=groups[a.cat]||[]).push(a);});
+  var catOrder=['sites','research','industry','workforce','utilities'];
+  var html='';
+  catOrder.forEach(function(cat){
+    if(!groups[cat]||!groups[cat].length)return;
+    html+='<div class="sb-section">'+(CAT_LABEL[cat]||cat)+'</div>';
+    groups[cat].forEach(function(a){
+      html+='<div class="asset-row" onclick="zoomToAsset('+a.id+')">'
+        +'<div class="ar-dot" style="background:'+CAT_COLOR[a.cat]+'"></div>'
+        +'<div><div class="ar-name">'+a.name+'</div><div class="ar-meta">'+a.loc+'</div>'
+        +'<div>'+a.tags.slice(0,2).map(function(t){return '<span class="ar-tag">'+t+'</span>';}).join('')+'</div></div>'
+        +'</div>';
+    });
+  });
+  list.innerHTML=html;
+  noRes.style.display=assets.length?'none':'block';
+}
+
+window.zoomToAsset=function(id){
+  var a=ASSETS.find(function(x){return x.id===id;});
+  if(!a)return;
+  map.setView([a.lat,a.lng],11,{animate:true,duration:.6});
+  setTimeout(function(){if(markerMap[id])markerMap[id].openPopup();},650);
+};
+
+window.filterAssets=function(cat,btn){
+  document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  var matched=cat==='all'?ASSETS:ASSETS.filter(function(a){return a.cat===cat;});
+  var matchedIds=new Set(matched.map(function(a){return a.id;}));
+  ASSETS.forEach(function(a){
+    var marker=markerMap[a.id];
+    if(!marker)return;
+    if(matchedIds.has(a.id)){if(!markerGroup.hasLayer(marker))markerGroup.addLayer(marker);}
+    else{markerGroup.removeLayer(marker);marker.closePopup();}
+  });
+  if(matched.length>0){
+    var bounds=L.latLngBounds(matched.map(function(a){return [a.lat,a.lng];}));
+    map.fitBounds(bounds,{padding:[40,40],maxZoom:10,animate:true,duration:.5});
+  }
+  buildSidebar(matched);
+  document.getElementById('vis-count').textContent=matched.length;
+};
+
+// Init
+buildSidebar(ASSETS);
+document.getElementById('vis-count').textContent=ASSETS.length;
+var allBounds=L.latLngBounds(ASSETS.map(function(a){return [a.lat,a.lng];}));
+map.fitBounds(allBounds,{padding:[50,50],maxZoom:9});
+setTimeout(function(){map.invalidateSize();},100);
+</script>
+</body>
+</html>

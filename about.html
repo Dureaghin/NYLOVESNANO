@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us — NY Loves Nano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--blue:#1446A0;--blue-dk:#0D2F6E;--blue-lt:#2E63C8;--gray-50:#F7F8FA;--gray-100:#EEF0F5;--gray-200:#D8DCE8;--gray-400:#8B94A8;--gray-600:#4A5368;--gray-900:#0F1623;--white:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--gray-900);font-family:'Inter',sans-serif;overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--gray-200);transition:box-shadow .3s}
+#nav.shadow{box-shadow:0 4px 24px rgba(20,70,160,.08)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em;color:var(--blue-dk)}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-a{font-size:.75rem;font-weight:500;letter-spacing:.04em;color:var(--gray-600);transition:color .2s;position:relative}
+.nav-a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue);transition:width .25s}
+.nav-a:hover,.nav-a.active{color:var(--blue)}
+.nav-a:hover::after,.nav-a.active::after{width:100%}
+.dd{position:relative}
+.dd-menu{
+  display:none;position:absolute;
+  top:100%;left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--gray-200);border-top:2px solid var(--blue);
+  min-width:220px;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:600;
+  padding:.5rem 0;
+  /* invisible top padding so mouse doesn't escape between trigger and menu */
+  margin-top:0;
+}
+/* invisible bridge fills the gap so hover doesn't break */
+.dd-menu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px;background:transparent}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:.55rem 1.1rem;font-size:.78rem;color:var(--gray-600);transition:background .15s,color .15s}
+.dd-menu a:hover{background:var(--gray-50);color:var(--blue)}
+#mob-menu{max-height:0;overflow:hidden;transition:max-height .35s ease}
+#mob-menu.open{max-height:600px}
+.mob-a{display:block;padding:.7rem 1.5rem;font-size:.8rem;font-weight:500;color:var(--gray-600);border-bottom:1px solid var(--gray-100)}
+.mob-a:hover,.mob-a.active{color:var(--blue);background:var(--gray-50)}
+
+/* BUTTONS */
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.4rem;transition:all .22s;cursor:pointer;border:none}
+.btn-blue{background:var(--blue);color:#fff;padding:.65rem 1.5rem}
+.btn-blue:hover{background:var(--blue-lt)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid var(--blue);padding:.6rem 1.4rem}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.btn-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:.6rem 1.4rem}
+.btn-white:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* PAGE HEADER */
+.ph{background:var(--blue-dk);padding:6rem 1.5rem 4.5rem;position:relative;overflow:hidden;margin-top:60px}
+.ph::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.ph-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-lt),transparent)}
+.ph-inner{position:relative;max-width:1280px;margin:0 auto}
+.ph-tag{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem}
+.ph-tag::before{content:'';width:16px;height:1.5px;background:var(--blue-lt);flex-shrink:0}
+.ph-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(3rem,7vw,6rem)}
+.ph-sub{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.75;font-weight:300;margin-top:1rem;max-width:520px}
+.ph-wm{position:absolute;right:-1%;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(100px,16vw,240px);line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;letter-spacing:-.04em}
+
+/* SECTIONS */
+.section{padding:5rem 1.5rem}
+.section-sm{padding:3rem 1.5rem}
+.section-gray{background:var(--gray-50)}
+.inner{max-width:1280px;margin:0 auto}
+
+/* TYPE */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'';width:18px;height:1.5px;background:var(--blue);flex-shrink:0}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.0;text-transform:uppercase;color:var(--gray-900);font-size:clamp(2.2rem,4vw,3.6rem)}
+.sec-h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--gray-900);font-size:1.25rem}
+.body-text{font-size:.88rem;color:var(--gray-600);line-height:1.8;font-weight:300}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--gray-200);transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 10px 36px rgba(20,70,160,.1);transform:translateY(-3px)}
+.card-top{border-top:2px solid var(--blue)}
+.card-top:hover{border-top-color:var(--blue-lt)}
+
+/* QUOTE */
+.q-card{border-left:3px solid var(--blue);background:var(--gray-50);padding:2rem}
+.q-mark{font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;line-height:.75;color:var(--blue);opacity:.15}
+
+/* PARTNER */
+.prt{border:1px solid var(--gray-200);background:#fff;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;transition:border-color .2s,box-shadow .2s}
+.prt:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(20,70,160,.08)}
+.prt img{max-height:44px;max-width:120px;object-fit:contain;filter:grayscale(1);opacity:.5;transition:filter .25s,opacity .25s}
+.prt:hover img{filter:grayscale(0);opacity:1}
+
+/* CTA BAND */
+.cta-band{background:var(--blue-dk);position:relative;overflow:hidden;padding:5rem 1.5rem}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(2.4rem,5vw,4.2rem)}
+
+/* FOOTER */
+footer{background:var(--gray-900);padding:4rem 1.5rem 2rem}
+.ft-inner{max-width:1280px;margin:0 auto}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;display:inline-block;margin-bottom:1rem}
+.ft-logo span{color:var(--blue-lt)}
+.ft-h{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:.85rem}
+.ft-a{font-size:.82rem;color:rgba(255,255,255,.38);display:block;line-height:2.1;transition:color .2s}
+.ft-a:hover{color:#fff}
+
+/* CHIPS */
+.chip{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600)}
+
+/* TIMELINE */
+.tl-wrap{position:relative;padding-left:2rem}
+.tl-rail{position:absolute;left:0;top:4px;bottom:4px;width:2px;background:var(--gray-200)}
+.tl-dot{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl-year{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--blue);letter-spacing:-.01em;line-height:1}
+
+/* EVENT CARD */
+.ev-card{background:#fff;border:1px solid var(--gray-200);display:flex;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.ev-card:hover{box-shadow:0 8px 28px rgba(20,70,160,.1);transform:translateY(-2px)}
+.ev-date-block{background:var(--blue);color:#fff;padding:1.25rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;flex-shrink:0}
+.ev-month{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.ev-day{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1}
+.ev-yr{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:600;opacity:.6;margin-top:.15rem}
+
+/* TABS */
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.2rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s}
+.tab-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* STAT NUMBER */
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--blue-dk);line-height:1}
+.big-num .u{color:var(--blue)}
+.num-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-400);margin-top:.2rem}
+
+/* REGION */
+.region-pill{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s;flex-shrink:0}
+.region-pill.active,.region-pill:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:768px){.ph{padding:4rem 1.25rem 3rem}.section{padding:3.5rem 1.25rem}.cta-band{padding:3.5rem 1.25rem}}
+
+.mob-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.mob-btn span{display:block;width:22px;height:1.5px;background:var(--gray-900);transition:all .3s}
+@media(max-width:900px){.mob-btn{display:flex}}
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:900px){.grid-2col{grid-template-columns:1fr!important}}
+.mission-block{background:var(--blue-dk);padding:3rem;position:relative;overflow:hidden}
+.mission-block::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.value-card{border:1px solid var(--gray-200);padding:2rem;background:#fff;transition:box-shadow .25s,transform .25s;border-top:2px solid var(--blue)}
+.value-card:hover{box-shadow:0 10px 36px rgba(20,70,160,.1);transform:translateY(-3px);border-top-color:var(--blue-lt)}
+.value-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:4rem;color:var(--gray-100);line-height:1;letter-spacing:-.02em}
+
+/* ── INDUSTRY LEADERS ── */
+.il-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:end;
+  margin-bottom:4rem;
+}
+@media(max-width:700px){ .il-header{ grid-template-columns:1fr; } }
+
+.il-category{
+  margin-bottom:3rem;
+}
+
+.il-cat-label{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gray-400);
+  margin-bottom:1.25rem;
+  padding-bottom:.75rem;
+  border-bottom:1px solid var(--gray-200);
+}
+.il-cat-dot{
+  width:8px; height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+
+.il-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px,1fr));
+  gap:1px;
+  background:var(--gray-200);
+}
+
+/* Standard card */
+.il-card{
+  background:#fff;
+  transition:background .2s;
+  position:relative;
+}
+.il-card:hover{ background:var(--gray-50); }
+
+/* Featured card gets a blue left accent */
+.il-card-featured .il-card-inner{
+  border-left:3px solid var(--blue);
+}
+.il-card-featured:hover{ background:rgba(20,70,160,.03); }
+
+.il-card-inner{
+  padding:1.75rem;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+.il-invest{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.65rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--blue);
+  margin-bottom:.5rem;
+}
+
+.il-name{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:1.35rem;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  color:var(--gray-900);
+  line-height:1.1;
+  margin-bottom:.25rem;
+}
+
+.il-role{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gray-400);
+  margin-bottom:.85rem;
+}
+
+.il-desc{
+  font-size:.82rem;
+  color:var(--gray-600);
+  line-height:1.7;
+  font-weight:300;
+  flex:1;
+  margin-bottom:1rem;
+}
+
+.il-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.35rem;
+  margin-top:auto;
+}
+.il-chip{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.6rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:.15rem .5rem;
+  background:var(--gray-100);
+  border:1px solid var(--gray-200);
+  color:var(--gray-600);
+}
+
+.il-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+  flex-wrap:wrap;
+  margin-top:2.5rem;
+  padding-top:2rem;
+  border-top:1px solid var(--gray-200);
+}
+@media(max-width:600px){ .il-footer{ flex-direction:column; align-items:flex-start; } }
+
+/* ── TIMELINE ── */
+.tl-outer{
+  position:relative;
+  max-width:860px;
+  margin:0 auto;
+}
+/* centre spine */
+.tl-spine{
+  position:absolute;
+  left:50%; top:0; bottom:0;
+  width:2px;
+  background:var(--gray-200);
+  transform:translateX(-50%);
+}
+/* each row */
+.tl-item{
+  display:grid;
+  grid-template-columns:1fr 48px 1fr;
+  align-items:start;
+  gap:0;
+  margin-bottom:3rem;
+  position:relative;
+}
+.tl-item:last-child{ margin-bottom:0; }
+
+/* card */
+.tl-card{
+  background:#fff;
+  border:1px solid var(--gray-200);
+  border-top:3px solid var(--blue);
+  padding:1.75rem 1.75rem 1.5rem;
+  position:relative;
+  transition:box-shadow .25s, transform .25s;
+}
+.tl-card:hover{
+  box-shadow:0 10px 32px rgba(20,70,160,.1);
+  transform:translateY(-2px);
+}
+
+/* active (latest) card */
+.tl-card-active{
+  border-top-color:var(--blue-lt);
+  background:rgba(20,70,160,.03);
+}
+
+/* arrow pointer from card toward spine */
+.tl-item[data-side="left"] .tl-card::after{
+  content:'';
+  position:absolute;
+  top:1.5rem; right:-7px;
+  width:12px; height:12px;
+  background:#fff;
+  border-top:1px solid var(--gray-200);
+  border-right:1px solid var(--gray-200);
+  transform:rotate(45deg);
+}
+.tl-item[data-side="right"] .tl-card::after{
+  content:'';
+  position:absolute;
+  top:1.5rem; left:-7px;
+  width:12px; height:12px;
+  background:#fff;
+  border-bottom:1px solid var(--gray-200);
+  border-left:1px solid var(--gray-200);
+  transform:rotate(45deg);
+}
+
+/* year badge */
+.tl-year-badge{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:1.6rem;
+  color:var(--blue-dk);
+  letter-spacing:-.02em;
+  line-height:1;
+  margin-bottom:.5rem;
+}
+.tl-year-active{ color:var(--blue-lt); }
+
+/* title */
+.tl-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;
+  font-size:1.1rem;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  color:var(--gray-900);
+  margin-bottom:.6rem;
+  line-height:1.2;
+}
+
+/* body */
+.tl-body{
+  font-size:.83rem;
+  color:var(--gray-600);
+  line-height:1.75;
+  font-weight:300;
+}
+
+/* tag pill */
+.tl-tag{
+  display:inline-block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:.6rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  padding:.2rem .6rem;
+  background:rgba(20,70,160,.07);
+  border:1px solid rgba(20,70,160,.15);
+  color:var(--blue);
+  margin-top:1rem;
+}
+.tl-tag-major{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+}
+.tl-tag-active{
+  background:rgba(46,99,200,.1);
+  border-color:var(--blue-lt);
+  color:var(--blue-lt);
+}
+
+/* centre dot */
+.tl-dot{
+  width:16px; height:16px;
+  border-radius:50%;
+  background:var(--blue);
+  border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--blue);
+  margin:1.35rem auto 0;
+  flex-shrink:0;
+  position:relative;
+  z-index:2;
+}
+.tl-dot-active{
+  background:var(--blue-lt);
+  box-shadow:0 0 0 2px var(--blue-lt), 0 0 0 5px rgba(46,99,200,.18);
+}
+
+/* spacer for the empty side */
+.tl-spacer{ /* intentionally empty */ }
+
+/* left item: card | dot | spacer */
+.tl-item[data-side="left"]{ }
+
+/* right item: spacer | dot | card */
+.tl-item[data-side="right"]{ }
+
+/* Reveal stagger per item */
+.tl-item.reveal{ opacity:0; transform:translateY(20px); }
+.tl-item[data-side="left"].reveal{ transform:translateX(-16px) translateY(8px); }
+.tl-item[data-side="right"].reveal{ transform:translateX(16px) translateY(8px); }
+.tl-item.reveal.on{ opacity:1; transform:translate(0,0); }
+
+/* Mobile: collapse to single left-aligned spine */
+@media(max-width:700px){
+  .tl-spine{ left:20px; transform:none; }
+  .tl-item{
+    grid-template-columns:40px 1fr;
+    grid-template-rows:auto;
+  }
+  .tl-item[data-side="left"]  .tl-card,
+  .tl-item[data-side="right"] .tl-card{ grid-column:2; grid-row:1; }
+  .tl-item[data-side="left"]  .tl-dot,
+  .tl-item[data-side="right"] .tl-dot{ grid-column:1; grid-row:1; margin:1.35rem 0 0; }
+  .tl-item[data-side="left"]  .tl-spacer,
+  .tl-item[data-side="right"] .tl-spacer{ display:none; }
+  .tl-item[data-side="left"]  .tl-card::after,
+  .tl-item[data-side="right"] .tl-card::after{
+    top:1.5rem; left:-7px; right:auto;
+    border:none;
+    border-bottom:1px solid var(--gray-200);
+    border-left:1px solid var(--gray-200);
+    transform:rotate(45deg);
+  }
+  .tl-item[data-side="left"].reveal,
+  .tl-item[data-side="right"].reveal{ transform:translateY(16px); }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE-FIRST RESPONSIVE — GLOBAL
+═══════════════════════════════════════════════════ */
+
+/* Utility responsive classes used inline */
+.r-2col  { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.r-3col  { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.r-4col  { display:grid; grid-template-columns:repeat(4,1fr); }
+.r-cta   { display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center; }
+.r-hero-sub { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:end; max-width:900px; }
+
+/* NAV — already hidden via .nav-links at 900px */
+.nav-links { display:flex; }
+
+/* Prevent horizontal scroll on all pages */
+html, body { max-width:100%; overflow-x:hidden; }
+
+/* ── BREAKPOINT: tablet 900px ── */
+@media (max-width:900px) {
+  /* nav */
+  .nav-links { display:none !important; }
+  .mob-btn   { display:flex !important; }
+
+  /* two-col → one-col */
+  .r-2col   { grid-template-columns:1fr !important; gap:2.5rem !important; }
+  .r-cta    { grid-template-columns:1fr !important; gap:2rem !important; }
+  .r-hero-sub { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .grid-2col  { grid-template-columns:1fr !important; gap:2.5rem !important; }
+
+  /* CTA band button column stacks */
+  .cta-band .inner { grid-template-columns:1fr !important; }
+
+  /* page header reduce padding */
+  .ph { padding:4rem 1.25rem 3rem !important; }
+
+  /* sections reduce padding */
+  .section  { padding:3.5rem 1.25rem !important; }
+  .section-sm { padding:2rem 1.25rem !important; }
+  .cta-band { padding:3.5rem 1.25rem !important; }
+
+  /* industry leaders */
+  .il-header { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .il-footer { flex-direction:column !important; align-items:flex-start !important; }
+}
+
+/* ── BREAKPOINT: mobile 640px ── */
+@media (max-width:640px) {
+  /* 3-col → 1-col */
+  .r-3col { grid-template-columns:1fr !important; }
+
+  /* 4-col stats → 2×2 */
+  .r-4col { grid-template-columns:1fr 1fr !important; }
+
+  /* site cards: 4-col → 2-col (staggered offsets intentionally removed) */
+  .r-sites { grid-template-columns:1fr 1fr !important; }
+  .r-sites > *[style*="margin-top:1.5rem"] { margin-top:0 !important; }
+
+  /* hero title */
+  .hero-title { font-size:clamp(3rem,12vw,5rem) !important; }
+
+  /* featured event grid collapses */
+  .feat-event { grid-template-columns:1fr !important; }
+
+  /* hide watermark on mobile */
+  .hero-wm, .ph-wm, .sh-wm, .sh-num, .shwm, .shn { display:none !important; }
+
+  /* timeline: already handled by tl-outer rules, reinforce */
+  .tl-outer .tl-spine { left:16px; }
+  .tl-item { grid-template-columns:36px 1fr !important; }
+  .tl-spacer { display:none !important; }
+  .tl-dot { margin:1.2rem 0 0 !important; }
+
+  /* industry leaders grid: 1-col on small mobile */
+  .il-grid { background:transparent !important; gap:1px; }
+  .il-grid .il-card { border-bottom:1px solid var(--gray-200); }
+
+  /* partner logo grid 2-col */
+  .r-partners { grid-template-columns:repeat(2,1fr) !important; }
+
+  /* footer grid already auto-fit, just ensure padding */
+  footer { padding:3rem 1.25rem 1.5rem !important; }
+
+  /* button full-width in CTA */
+  .cta-band .btn { width:100%; justify-content:center; }
+
+  /* value cards already auto-fit, reduce gap */
+  .section { padding:2.5rem 1rem !important; }
+  .inner   { padding:0 !important; }
+
+  /* nav inner padding */
+  .nav-inner { padding:0 1rem !important; }
+}
+
+/* ── BREAKPOINT: small mobile 400px ── */
+@media (max-width:400px) {
+  .r-4col { grid-template-columns:1fr !important; }
+  .r-sites { grid-template-columns:1fr !important; }
+  .hero-title { font-size:clamp(2.6rem,11vw,4rem) !important; }
+  .shtitle { font-size:clamp(2.2rem,9vw,3.5rem) !important; }
+}
+
+@media(max-width:700px){
+  /* timeline */
+  .tl-spine{left:16px!important;transform:none!important}
+  .tl-item{grid-template-columns:36px 1fr!important}
+  .tl-item[data-side="right"] .tl-card{grid-column:2;grid-row:1}
+  .tl-item[data-side="right"] .tl-dot{grid-column:1;grid-row:1;margin:1.2rem 0 0!important}
+  .tl-item[data-side="left"]  .tl-card::after,
+  .tl-item[data-side="right"] .tl-card::after{
+    top:1.5rem;left:-7px;right:auto;
+    border-top:none;border-right:none;
+    border-bottom:1px solid var(--gray-200);
+    border-left:1px solid var(--gray-200);
+    transform:rotate(45deg);
+  }
+  .tl-spacer{display:none!important}
+  .tl-card{padding:1.25rem}
+  /* industry leaders */
+  .il-grid{grid-template-columns:1fr!important;background:transparent!important}
+  .il-card{border-bottom:1px solid var(--gray-200)}
+  .il-card-inner{padding:1.25rem}
+}
+@media(max-width:640px){
+  /* value cards already auto-fit */
+  .value-card{padding:1.5rem}
+  /* mission block */
+  .mission-block{padding:2rem 1.25rem}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">NY<span>LOVES</span>NANO</a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-a active">About</a>
+    <a href="partners.html" class="nav-a">Partners</a>
+    <a href="explore.html" class="nav-a">Explore NY</a>
+    <a href="events.html" class="nav-a">Events</a>
+    <div class="dd">
+      <a href="#" class="nav-a">Sites <svg style="width:10px;height:10px;display:inline;vertical-align:middle;opacity:.55" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+      <div class="dd-menu">
+        <a href="site-luther-forest.html">Luther Forest Technology Campus</a>
+        <a href="site-marcy.html">Marcy Nanocenter</a>
+        <a href="site-white-pine.html">White Pine Commerce Park</a>
+        <a href="site-wny-stamp.html">WNY STAMP</a>
+      </div>
+    </div>
+    <a href="asset-map.html" class="nav-a">Asset Map</a>
+    <a href="#" data-contact="email" class="btn btn-blue" style="margin-left:.5rem">Contact &#8594;</a>
+  </div>
+  <button id="mob-btn" class="mob-btn" aria-label="Menu"><span id="mb1"></span><span id="mb2"></span><span id="mb3"></span></button>
+</div>
+<div id="mob-menu">
+  <a href="about.html" class="mob-a active">About</a>
+  <a href="partners.html" class="mob-a">Partners</a>
+  <a href="explore.html" class="mob-a">Explore NY</a>
+  <a href="events.html" class="mob-a">Events</a>
+  <div style="padding:.4rem 1.5rem .1rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8B94A8">Sites</div>
+  <a href="site-luther-forest.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Luther Forest</a>
+  <a href="site-marcy.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Marcy Nanocenter</a>
+  <a href="site-white-pine.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">White Pine</a>
+  <a href="site-wny-stamp.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">WNY STAMP</a>
+  <a href="asset-map.html" class="mob-a">Asset Map</a>
+  <div style="padding:1rem 1.5rem"><a href="#" data-contact="email" class="btn btn-blue" style="width:100%;justify-content:center">Contact &#8594;</a></div>
+</div>
+</nav>
+
+<div class="ph" style="margin-top:60px">
+  <div class="ph-wm">ABOUT</div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-lt),transparent)"></div>
+  <div class="ph-inner">
+    <div class="ph-tag">Who We Are</div>
+    <h1 class="ph-title">About<br>NY Loves Nano</h1>
+    <p class="ph-sub">A statewide consortium uniting economic development organizations, academic institutions, and industry to make New York the global capital of semiconductor innovation.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="inner">
+    <div class="grid-2col">
+      <div class="reveal">
+        <div class="sec-tag" style="margin-bottom:1.25rem">Our Mission</div>
+        <h2 class="sec-h2" style="margin-bottom:1.5rem">Positioned to lead the global semiconductor resurgence.</h2>
+        <p class="body-text" style="margin-bottom:1rem">NY Loves Nano is a consortium of like-minded organizations — including economic development groups, academic institutions, and technology equipment and service suppliers — who have joined forces to promote New York State and all it can provide to high-tech industries.</p>
+        <p class="body-text" style="margin-bottom:1rem">Strategic market proximity gives New York-based businesses a distinct edge over global competition. Leading semiconductor companies choose to invest their futures here because New York is one of the largest and most robust consumer and business markets in the world.</p>
+        <p class="body-text" style="margin-bottom:2rem">As home to GlobalFoundries, SUNY Polytechnic Institute, Tokyo Electron, Applied Materials, IBM, LAM Research, On Semiconductor, and other global industry leaders, New York has created an enabled region where industry can thrive.</p>
+        <a href="asset-map.html" class="btn btn-blue">Explore the Asset Map &#8594;</a>
+      </div>
+      <div class="reveal d2">
+        <div class="mission-block" style="margin-bottom:1px">
+          <div style="position:relative">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;line-height:.75;color:rgba(20,70,160,.15);">"</div>
+            <p style="font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.4;color:#fff;font-style:italic;position:relative">New York has built the only true end-to-end semiconductor ecosystem in the Western Hemisphere — from foundational R&amp;D to high-volume manufacturing.</p>
+            <div style="margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.1)">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:#fff">Empire State Development</div>
+              <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.2rem">New York State</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;border:1px solid var(--gray-200);border-top:none">
+          <div style="flex:1;padding:1.5rem;border-right:1px solid var(--gray-200);text-align:center" class="reveal">
+            <div class="big-num">$150<span class="u">B+</span></div><div class="num-lbl">Committed Investment</div>
+          </div>
+          <div style="flex:1;padding:1.5rem;border-right:1px solid var(--gray-200);text-align:center" class="reveal d1">
+            <div class="big-num">4</div><div class="num-lbl">Mega Sites</div>
+          </div>
+          <div style="flex:1;padding:1.5rem;text-align:center" class="reveal d2">
+            <div class="big-num">50<span class="u">+</span></div><div class="num-lbl">Members</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-gray">
+  <div class="inner">
+    <div style="text-align:center;margin-bottom:3.5rem" class="reveal">
+      <div class="sec-tag" style="justify-content:center;margin-bottom:1rem">Our Pillars</div>
+      <h2 class="sec-h2">What drives us forward.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem">
+      <div class="value-card reveal"><div class="value-num">01</div><h3 class="sec-h3" style="margin:.5rem 0 .75rem">R&amp;D Excellence</h3><p class="body-text">Anchored by world-class research infrastructure at SUNY Poly's Albany NanoTech Complex — home to EUV lithography and cutting-edge process development.</p></div>
+      <div class="value-card reveal d1"><div class="value-num">02</div><h3 class="sec-h3" style="margin:.5rem 0 .75rem">Site Readiness</h3><p class="body-text">Four pre-permitted, infrastructure-ready sites strategically distributed across New York, designed to accelerate time-to-production for global fabs.</p></div>
+      <div class="value-card reveal d2"><div class="value-num">03</div><h3 class="sec-h3" style="margin:.5rem 0 .75rem">Talent Pipeline</h3><p class="body-text">A coordinated statewide workforce program producing thousands of semiconductor-trained engineers and technicians annually from institutions across New York.</p></div>
+      <div class="value-card reveal d3"><div class="value-num">04</div><h3 class="sec-h3" style="margin:.5rem 0 .75rem">Incentive Leadership</h3><p class="body-text">Empire State Development's investment tax credits, green energy pricing, and capital grants deliver the most compelling economic package in North America.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="NYLN" style="background:var(--gray-50);border-top:1px solid var(--gray-200)">
+  <div class="inner">
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:5rem" class="reveal">
+      <div class="sec-tag" style="justify-content:center;margin-bottom:1.25rem">History</div>
+      <h2 class="sec-h2">Decades of building<br>the ecosystem.</h2>
+      <p class="body-text" style="max-width:520px;margin:1rem auto 0">From a single research complex to a $150B+ semiconductor supercluster — New York's journey has been deliberate, collaborative, and world-changing.</p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="tl-outer">
+
+      <!-- spine -->
+      <div class="tl-spine"></div>
+
+      <!-- Items -->
+      <div class="tl-item reveal" data-side="left">
+        <div class="tl-card">
+          <div class="tl-year-badge">2001</div>
+          <h3 class="tl-title">Albany NanoTech Complex Founded</h3>
+          <p class="tl-body">SUNY Polytechnic Institute establishes the Albany NanoTech Complex — a first-of-its-kind public-private research facility that would attract billions in global semiconductor investment over the following two decades.</p>
+          <div class="tl-tag">Foundation</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal" data-side="right">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year-badge">2009</div>
+          <h3 class="tl-title">GlobalFoundries Selects Luther Forest</h3>
+          <p class="tl-body">GlobalFoundries announces Fab 8 at Luther Forest Technology Campus — a $6B investment and 3,000+ jobs that transforms Saratoga County into a global chip-making hub and validates New York as a premier semiconductor destination.</p>
+          <div class="tl-tag tl-tag-major">$6B Investment</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-side="left">
+        <div class="tl-card">
+          <div class="tl-year-badge">2012</div>
+          <h3 class="tl-title">NY Loves Nano Consortium Launched</h3>
+          <p class="tl-body">Economic development organizations, academic institutions, and technology suppliers unite under the NY Loves Nano banner — creating a coordinated statewide platform to promote New York's semiconductor capabilities to global investors.</p>
+          <div class="tl-tag">Consortium</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal" data-side="right">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year-badge">2015</div>
+          <h3 class="tl-title">IBM AI Hardware Center at SUNY Poly</h3>
+          <p class="tl-body">IBM establishes its AI Hardware Research Center headquarters at SUNY Poly — co-locating 100+ researchers in Albany and signaling New York's emergence as the global center for AI chip architecture development.</p>
+          <div class="tl-tag">R&amp;D</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-side="left">
+        <div class="tl-card">
+          <div class="tl-year-badge">2017</div>
+          <h3 class="tl-title">Applied Materials META Center Opens</h3>
+          <p class="tl-body">Applied Materials opens the Materials Engineering Technology Accelerator (META Center) at Albany NanoTech, creating a world-class innovation platform linking materials science to semiconductor systems at unprecedented scale.</p>
+          <div class="tl-tag">Innovation</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal" data-side="right">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year-badge">2020</div>
+          <h3 class="tl-title">NY CREATES Established</h3>
+          <p class="tl-body">New York Creates advances the state's public-benefit R&amp;D partnership model, taking over management of $14B+ in assets across the Albany NanoTech ecosystem and expanding the state's capacity for industry co-investment.</p>
+          <div class="tl-tag">R&amp;D</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-side="left">
+        <div class="tl-card">
+          <div class="tl-year-badge">2022</div>
+          <h3 class="tl-title">Wolfspeed Selects Marcy for World's Largest SiC Fab</h3>
+          <p class="tl-body">Wolfspeed announces a $3B silicon carbide wafer fabrication facility at Marcy Nanocenter — the world's largest SiC fab, creating 1,400 direct jobs and anchoring the Mohawk Valley as a global power semiconductor center.</p>
+          <div class="tl-tag tl-tag-major">$3B Investment</div>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <!-- Final item — active/current -->
+      <div class="tl-item reveal" data-side="right">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot tl-dot-active"></div>
+        <div class="tl-card tl-card-active">
+          <div class="tl-year-badge tl-year-active">2024+</div>
+          <h3 class="tl-title">CHIPS Act — New Era Begins</h3>
+          <p class="tl-body">Federal CHIPS &amp; Science Act funding unlocks a new generation of investment across Luther Forest, Marcy, and partner institutions. New York's stacked federal-state incentive package becomes the most compelling in North America, cementing its position as a semiconductor supercluster.</p>
+          <div style="display:flex;align-items:center;gap:.65rem;margin-top:1.25rem;flex-wrap:wrap">
+            <div class="tl-tag tl-tag-active">Ongoing</div>
+            <a href="explore.html#incentives" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:.25rem">Explore Incentives &#8594;</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tl-outer -->
+  </div>
+</section>
+
+<section class="section" style="background:var(--white);border-top:1px solid var(--gray-200)">
+  <div class="inner">
+
+    <!-- Header -->
+    <div class="il-header reveal">
+      <div>
+        <div class="sec-tag" style="margin-bottom:1.25rem">The Consortium</div>
+        <h2 class="sec-h2">Industry leaders who<br>chose New York.</h2>
+      </div>
+      <p class="body-text" style="max-width:380px">The world's most advanced semiconductor companies, research institutions, and equipment makers have made New York their home — drawn by infrastructure, talent, and incentives found nowhere else.</p>
+    </div>
+
+    <!-- Category: Semiconductor Manufacturing -->
+    <div class="il-category reveal">
+      <div class="il-cat-label">
+        <span class="il-cat-dot" style="background:var(--blue)"></span>
+        Semiconductor Manufacturing
+      </div>
+      <div class="il-grid">
+
+        <div class="il-card il-card-featured reveal">
+          <div class="il-card-inner">
+            <div class="il-invest">$20B+ invested</div>
+            <div class="il-name">GlobalFoundries</div>
+            <div class="il-role">Semiconductor Fabrication</div>
+            <p class="il-desc">Operates Fab 8 at Luther Forest — New York's most advanced chip manufacturing plant, producing 14nm/12nm semiconductors for global customers including AMD, Qualcomm, and the US government.</p>
+            <div class="il-chips">
+              <span class="il-chip">Fab 8 — Malta, NY</span>
+              <span class="il-chip">14nm / 12nm</span>
+              <span class="il-chip">CHIPS Act Recipient</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d1">
+          <div class="il-card-inner">
+            <div class="il-invest">$3B invested</div>
+            <div class="il-name">Wolfspeed</div>
+            <div class="il-role">Silicon Carbide Devices</div>
+            <p class="il-desc">Operating the world's largest SiC wafer fabrication facility at Marcy Nanocenter — enabling next-generation power electronics for EVs, 5G, and industrial applications.</p>
+            <div class="il-chips">
+              <span class="il-chip">Marcy, NY</span>
+              <span class="il-chip">SiC Wafers</span>
+              <span class="il-chip">1,400 Jobs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d2">
+          <div class="il-card-inner">
+            <div class="il-name">On Semiconductor</div>
+            <div class="il-role">Power Semiconductor Devices</div>
+            <p class="il-desc">Major power semiconductor and SiC device manufacturer with significant manufacturing operations across Upstate New York, serving automotive and industrial markets.</p>
+            <div class="il-chips">
+              <span class="il-chip">Rochester, NY</span>
+              <span class="il-chip">Power Devices</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Category: Research & Equipment -->
+    <div class="il-category reveal">
+      <div class="il-cat-label">
+        <span class="il-cat-dot" style="background:var(--blue-lt)"></span>
+        Research &amp; Equipment
+      </div>
+      <div class="il-grid">
+
+        <div class="il-card reveal">
+          <div class="il-card-inner">
+            <div class="il-invest">$1B+ co-invested</div>
+            <div class="il-name">IBM Research</div>
+            <div class="il-role">AI Hardware &amp; Chip Architecture</div>
+            <p class="il-desc">Headquarters of IBM's AI Hardware Research Center at SUNY Poly — where IBM researchers develop next-generation chip architectures including 2nm process technology in partnership with New York State.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany, NY</span>
+              <span class="il-chip">AI Hardware</span>
+              <span class="il-chip">2nm R&amp;D</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d1">
+          <div class="il-card-inner">
+            <div class="il-name">Applied Materials</div>
+            <div class="il-role">Materials Engineering &amp; CVD/PVD</div>
+            <p class="il-desc">Opened the META Center at Albany NanoTech — a $100M+ R&amp;D hub linking materials science to semiconductor systems. The world's largest semiconductor equipment company, with a permanent engineering presence in Albany.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany, NY</span>
+              <span class="il-chip">META Center</span>
+              <span class="il-chip">Process Equipment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d2">
+          <div class="il-card-inner">
+            <div class="il-name">Tokyo Electron</div>
+            <div class="il-role">Etch &amp; Deposition Equipment</div>
+            <p class="il-desc">One of the world's leading process equipment companies, with dedicated research engineers permanently embedded at the Albany NanoTech Complex developing next-generation etch and deposition processes.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany, NY</span>
+              <span class="il-chip">Etch / Dep.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d3">
+          <div class="il-card-inner">
+            <div class="il-name">LAM Research</div>
+            <div class="il-role">Wafer Fabrication Equipment</div>
+            <p class="il-desc">Global semiconductor equipment leader with Albany-based collaboration focused on advanced etch processes for sub-5nm chip manufacturing. A key industry partner in the Albany NanoTech ecosystem.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany, NY</span>
+              <span class="il-chip">Etch Systems</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Category: Academic & Research Infrastructure -->
+    <div class="il-category reveal">
+      <div class="il-cat-label">
+        <span class="il-cat-dot" style="background:var(--gray-400)"></span>
+        Academic &amp; Research Infrastructure
+      </div>
+      <div class="il-grid">
+
+        <div class="il-card reveal">
+          <div class="il-card-inner">
+            <div class="il-invest">$14B+ assets managed</div>
+            <div class="il-name">NY CREATES</div>
+            <div class="il-role">Public-Benefit R&amp;D Partnership</div>
+            <p class="il-desc">New York Creates manages the state's semiconductor R&amp;D assets — including the Albany NanoTech Complex, 300mm process tools, and industry partnership agreements — bridging academia and global manufacturers.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany, NY</span>
+              <span class="il-chip">300mm Tools</span>
+              <span class="il-chip">Industry Bridge</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="il-card reveal d1">
+          <div class="il-card-inner">
+            <div class="il-name">SUNY Polytechnic Institute</div>
+            <div class="il-role">Nanotechnology University</div>
+            <p class="il-desc">New York's premier nanotechnology university — operating the Albany NanoTech Complex and co-locating students and faculty directly inside active semiconductor R&amp;D facilities alongside industry engineers.</p>
+            <div class="il-chips">
+              <span class="il-chip">Albany &amp; Utica</span>
+              <span class="il-chip">Nanotech Programs</span>
+              <span class="il-chip">EUV Access</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CTA row -->
+    <div class="il-footer reveal">
+      <p class="body-text">These are the anchor members. The full NY Loves Nano consortium includes 50+ organizations spanning economic development, utilities, education, and supply chain.</p>
+      <a href="partners.html" class="btn btn-blue">View All Partners &#8594;</a>
+    </div>
+
+  </div>
+</section>
+<div class="cta-band"><div class="inner" class="r-cta" style="position:relative">
+<div class="reveal"><div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.85rem">Get in Touch</div>
+<h2 class="cta-title" style="margin-bottom:1rem">Ready to join<br>the ecosystem?</h2>
+<p class="body-text" style="color:rgba(255,255,255,.5);max-width:460px">Whether you're a company evaluating New York for your next investment or an institution seeking partnership opportunities — our team is ready to connect.</p></div>
+<div class="reveal d2" style="display:flex;flex-direction:column;gap:.85rem;flex-shrink:0">
+<a href="#" data-contact="email" class="btn btn-blue">Contact Our Team &#8594;</a>
+<a href="asset-map.html" class="btn btn-white">&#8599; Explore Asset Map</a>
+</div></div></div>
+<footer>
+<div class="ft-inner">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2.5rem;margin-bottom:3rem">
+    <div><a href="index.html" class="ft-logo">NY<span>LOVES</span>NANO</a><p class="ft-a" style="font-size:.8rem;line-height:1.7;max-width:220px">A consortium uniting New York's semiconductor and nanotech ecosystem for global leadership.</p></div>
+    <div><div class="ft-h">Explore</div><a href="about.html" class="ft-a">About Us</a><a href="partners.html" class="ft-a">Partners</a><a href="explore.html" class="ft-a">Explore New York</a><a href="events.html" class="ft-a">Events</a><a href="asset-map.html" class="ft-a">Asset Map</a></div>
+    <div><div class="ft-h">Sites</div><a href="site-luther-forest.html" class="ft-a">Luther Forest Campus</a><a href="site-marcy.html" class="ft-a">Marcy Nanocenter</a><a href="site-white-pine.html" class="ft-a">White Pine Commerce Park</a><a href="site-wny-stamp.html" class="ft-a">WNY STAMP</a></div>
+    <div><div class="ft-h">Contact</div><p class="ft-a" style="font-size:.8rem;line-height:1.7">111 Washington Ave.<br>Albany, New York 12210</p><a href="#" data-contact="phone" class="ft-a" style="font-family:'Barlow Condensed',sans-serif;font-weight:600">+1 518 426 4058</a><a href="#" data-contact="email" class="ft-a">info&#64;nysedc.org</a></div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem">
+    <span class="ft-a" style="font-size:.7rem">&#169; 2026 NY Loves Nano &#183; All Rights Reserved</span>
+    <span class="ft-a" style="font-size:.7rem">A New York State Economic Development Initiative</span>
+  </div>
+</div>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){ nav.classList.toggle('shadow', window.scrollY > 60); }, {passive:true});
+  var mb = document.getElementById('mob-btn');
+  var mm = document.getElementById('mob-menu');
+  var mo = false;
+  if(mb) mb.addEventListener('click', function(){
+    mo = !mo; mm.classList.toggle('open', mo);
+    document.getElementById('mb1').style.transform = mo ? 'rotate(45deg) translateY(7px)' : '';
+    document.getElementById('mb2').style.opacity   = mo ? '0' : '1';
+    document.getElementById('mb3').style.transform = mo ? 'rotate(-45deg) translateY(-7px)' : '';
+  });
+  if(mm) mm.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mo = false; mm.classList.remove('open');
+      document.getElementById('mb1').style.transform = '';
+      document.getElementById('mb2').style.opacity   = '1';
+      document.getElementById('mb3').style.transform = '';
+    });
+  });
+  document.querySelectorAll('.dd').forEach(function(dd){
+    var t;
+    dd.addEventListener('mouseenter', function(){ clearTimeout(t); dd.classList.add('open'); });
+    dd.addEventListener('mouseleave', function(){ t = setTimeout(function(){ dd.classList.remove('open'); }, 120); });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, {threshold:0.08, rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    if(el.dataset.contact === 'email'){ el.href = 'mailto:info@nysedc.org'; }
+    if(el.dataset.contact === 'phone'){ el.href = 'tel:15184264058'; }
+  });
+})();
+</script>
+
+</body>
+</html>

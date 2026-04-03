@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NY Loves Nano — New York's Semiconductor Ecosystem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--blue:#1446A0;--blue-dk:#0D2F6E;--blue-lt:#2E63C8;--gray-50:#F7F8FA;--gray-100:#EEF0F5;--gray-200:#D8DCE8;--gray-400:#8B94A8;--gray-600:#4A5368;--gray-900:#0F1623;--white:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--gray-900);font-family:'Inter',sans-serif;overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--gray-200);transition:box-shadow .3s}
+#nav.shadow{box-shadow:0 4px 24px rgba(20,70,160,.08)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:.02em;color:var(--blue-dk)}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-a{font-size:.75rem;font-weight:500;letter-spacing:.04em;color:var(--gray-600);transition:color .2s;position:relative}
+.nav-a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;background:var(--blue);transition:width .25s}
+.nav-a:hover,.nav-a.active{color:var(--blue)}
+.nav-a:hover::after,.nav-a.active::after{width:100%}
+.dd{position:relative}
+.dd-menu{
+  display:none;position:absolute;
+  top:100%;left:50%;transform:translateX(-50%);
+  background:#fff;border:1px solid var(--gray-200);border-top:2px solid var(--blue);
+  min-width:220px;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:600;
+  padding:.5rem 0;
+  /* invisible top padding so mouse doesn't escape between trigger and menu */
+  margin-top:0;
+}
+/* invisible bridge fills the gap so hover doesn't break */
+.dd-menu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px;background:transparent}
+.dd.open .dd-menu{display:block}
+.dd-menu a{display:block;padding:.55rem 1.1rem;font-size:.78rem;color:var(--gray-600);transition:background .15s,color .15s}
+.dd-menu a:hover{background:var(--gray-50);color:var(--blue)}
+#mob-menu{max-height:0;overflow:hidden;transition:max-height .35s ease}
+#mob-menu.open{max-height:600px}
+.mob-a{display:block;padding:.7rem 1.5rem;font-size:.8rem;font-weight:500;color:var(--gray-600);border-bottom:1px solid var(--gray-100)}
+.mob-a:hover,.mob-a.active{color:var(--blue);background:var(--gray-50)}
+
+/* BUTTONS */
+.btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.4rem;transition:all .22s;cursor:pointer;border:none}
+.btn-blue{background:var(--blue);color:#fff;padding:.65rem 1.5rem}
+.btn-blue:hover{background:var(--blue-lt)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid var(--blue);padding:.6rem 1.4rem}
+.btn-outline:hover{background:var(--blue);color:#fff}
+.btn-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);padding:.6rem 1.4rem}
+.btn-white:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* PAGE HEADER */
+.ph{background:var(--blue-dk);padding:6rem 1.5rem 4.5rem;position:relative;overflow:hidden;margin-top:60px}
+.ph::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.ph-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-lt),transparent)}
+.ph-inner{position:relative;max-width:1280px;margin:0 auto}
+.ph-tag{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem}
+.ph-tag::before{content:'';width:16px;height:1.5px;background:var(--blue-lt);flex-shrink:0}
+.ph-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(3rem,7vw,6rem)}
+.ph-sub{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.75;font-weight:300;margin-top:1rem;max-width:520px}
+.ph-wm{position:absolute;right:-1%;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(100px,16vw,240px);line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;letter-spacing:-.04em}
+
+/* SECTIONS */
+.section{padding:5rem 1.5rem}
+.section-sm{padding:3rem 1.5rem}
+.section-gray{background:var(--gray-50)}
+.inner{max-width:1280px;margin:0 auto}
+
+/* TYPE */
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:.6rem}
+.sec-tag::before{content:'';width:18px;height:1.5px;background:var(--blue);flex-shrink:0}
+.sec-h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.0;text-transform:uppercase;color:var(--gray-900);font-size:clamp(2.2rem,4vw,3.6rem)}
+.sec-h3{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--gray-900);font-size:1.25rem}
+.body-text{font-size:.88rem;color:var(--gray-600);line-height:1.8;font-weight:300}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--gray-200);transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 10px 36px rgba(20,70,160,.1);transform:translateY(-3px)}
+.card-top{border-top:2px solid var(--blue)}
+.card-top:hover{border-top-color:var(--blue-lt)}
+
+/* QUOTE */
+.q-card{border-left:3px solid var(--blue);background:var(--gray-50);padding:2rem}
+.q-mark{font-family:'Barlow Condensed',sans-serif;font-size:4.5rem;font-weight:900;line-height:.75;color:var(--blue);opacity:.15}
+
+/* PARTNER */
+.prt{border:1px solid var(--gray-200);background:#fff;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;transition:border-color .2s,box-shadow .2s}
+.prt:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(20,70,160,.08)}
+.prt img{max-height:44px;max-width:120px;object-fit:contain;filter:grayscale(1);opacity:.5;transition:filter .25s,opacity .25s}
+.prt:hover img{filter:grayscale(0);opacity:1}
+
+/* CTA BAND */
+.cta-band{background:var(--blue-dk);position:relative;overflow:hidden;padding:5rem 1.5rem}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(2.4rem,5vw,4.2rem)}
+
+/* FOOTER */
+footer{background:var(--gray-900);padding:4rem 1.5rem 2rem}
+.ft-inner{max-width:1280px;margin:0 auto}
+.ft-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;display:inline-block;margin-bottom:1rem}
+.ft-logo span{color:var(--blue-lt)}
+.ft-h{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:.85rem}
+.ft-a{font-size:.82rem;color:rgba(255,255,255,.38);display:block;line-height:2.1;transition:color .2s}
+.ft-a:hover{color:#fff}
+
+/* CHIPS */
+.chip{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.18rem .55rem;background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-600)}
+
+/* TIMELINE */
+.tl-wrap{position:relative;padding-left:2rem}
+.tl-rail{position:absolute;left:0;top:4px;bottom:4px;width:2px;background:var(--gray-200)}
+.tl-dot{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl-year{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;color:var(--blue);letter-spacing:-.01em;line-height:1}
+
+/* EVENT CARD */
+.ev-card{background:#fff;border:1px solid var(--gray-200);display:flex;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.ev-card:hover{box-shadow:0 8px 28px rgba(20,70,160,.1);transform:translateY(-2px)}
+.ev-date-block{background:var(--blue);color:#fff;padding:1.25rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;flex-shrink:0}
+.ev-month{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.ev-day{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;line-height:1}
+.ev-yr{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:600;opacity:.6;margin-top:.15rem}
+
+/* TABS */
+.tab-btn{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.2rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s}
+.tab-btn:hover{border-color:var(--blue);color:var(--blue)}
+.tab-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* STAT NUMBER */
+.big-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,4vw,3.8rem);color:var(--blue-dk);line-height:1}
+.big-num .u{color:var(--blue)}
+.num-lbl{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gray-400);margin-top:.2rem}
+
+/* REGION */
+.region-pill{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .8rem;border:1.5px solid var(--gray-200);background:#fff;color:var(--gray-600);cursor:pointer;transition:all .18s;flex-shrink:0}
+.region-pill.active,.region-pill:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+@media(max-width:900px){.nav-links{display:none}}
+@media(max-width:768px){.ph{padding:4rem 1.25rem 3rem}.section{padding:3.5rem 1.25rem}.cta-band{padding:3.5rem 1.25rem}}
+
+.mob-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.mob-btn span{display:block;width:22px;height:1.5px;background:var(--gray-900);transition:all .3s}
+@media(max-width:900px){.mob-btn{display:flex}}
+.grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+@media(max-width:900px){.grid-2col{grid-template-columns:1fr!important}}
+
+/* hero */
+.hero{min-height:100vh;background:var(--blue-dk);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hero-wm{position:absolute;right:-2%;top:50%;transform:translateY(-52%);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(220px,26vw,400px);line-height:1;color:rgba(255,255,255,.03);user-select:none;pointer-events:none;letter-spacing:-.04em}
+.hero-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-lt),transparent)}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;letter-spacing:-.01em;line-height:.96;text-transform:uppercase;color:#fff;font-size:clamp(4rem,10vw,8.5rem)}
+.hero-title em{font-style:normal;color:rgba(255,255,255,.2)}
+.hero-body{font-size:.9rem;color:rgba(255,255,255,.5);line-height:1.75;font-weight:300;max-width:480px}
+.stats-bar{background:#fff;border-top:1px solid var(--gray-200)}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.4rem;color:var(--blue-dk);letter-spacing:-.01em}
+.stat-unit{color:var(--blue)}
+.stat-lbl{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400);margin-top:.1rem;font-family:'Barlow Condensed',sans-serif}
+/* ticker */
+.ticker-wrap{overflow:hidden;background:var(--gray-50);border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200);padding:.8rem 0}
+.ticker-track{display:flex;animation:ticker 40s linear infinite;white-space:nowrap}
+.t-i{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400);padding:0 2rem;display:inline-flex;align-items:center;gap:2rem}
+.t-i::after{content:'·';color:var(--gray-200);font-size:1.2rem}
+/* capability cards */
+.cap{background:#fff;border:1px solid var(--gray-200);border-top:2px solid var(--blue);transition:box-shadow .25s,transform .25s,border-top-color .25s}
+.cap:hover{box-shadow:0 14px 44px rgba(20,70,160,.11);transform:translateY(-4px);border-top-color:var(--blue-lt)}
+.cap-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3.5rem;color:var(--gray-100);line-height:1;letter-spacing:-.02em}
+/* site cards */
+.sc{position:relative;overflow:hidden;border-radius:2px;display:block;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.sc:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(13,47,110,.18)}
+.sc-bg{position:absolute;inset:0;transition:transform .5s}
+.sc:hover .sc-bg{transform:scale(1.04)}
+.sc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,47,110,.97) 0%,rgba(20,70,160,.5) 55%,rgba(20,70,160,.08) 100%)}
+.sc-nbg{position:absolute;top:-.5rem;right:1rem;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:6rem;color:rgba(255,255,255,.05);line-height:1}
+.sc-n{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.1;text-transform:uppercase;color:#fff}
+.sc-loc{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.3rem}
+.sc-desc{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.6;margin-top:.4rem}
+.sc-cta{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:.3rem;margin-top:.85rem;transition:color .2s}
+.sc:hover .sc-cta{color:#fff}
+/* quotes */
+.q{border-left:3px solid var(--blue);background:var(--gray-50)}
+.q-mk{font-family:'Barlow Condensed',sans-serif;font-size:5.5rem;line-height:.75;color:var(--blue);opacity:.15;font-weight:900}
+/* ── LOGO MARQUEE ── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-marquee-wrap {
+  overflow: hidden;
+  /* soft fade edges via mask-image */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image:         linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  cursor: default;
+}
+
+/* Pause on hover — respects prefers-reduced-motion too */
+.logo-marquee-wrap:hover .logo-marquee-track { animation-play-state: paused; }
+
+.logo-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+  gap: 0;
+}
+
+.logo-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 160px;
+  height: 80px;
+  padding: 0 1.5rem;
+  border-right: 1px solid var(--gray-200);
+  transition: background .2s;
+}
+.logo-slide:hover { background: var(--gray-50); }
+.logo-slide img {
+  max-height: 40px;
+  max-width: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .45;
+  transition: filter .3s, opacity .3s;
+}
+.logo-slide:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track { animation: none; }
+  .logo-marquee-wrap {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+}
+/* cta */
+.cta-band{background:var(--blue-dk);position:relative;overflow:hidden;padding:5rem 1.5rem}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.cta-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.96;color:#fff;font-size:clamp(2.4rem,5vw,4.2rem)}
+
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE-FIRST RESPONSIVE — GLOBAL
+═══════════════════════════════════════════════════ */
+
+/* Utility responsive classes used inline */
+.r-2col  { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+.r-3col  { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+.r-4col  { display:grid; grid-template-columns:repeat(4,1fr); }
+.r-cta   { display:grid; grid-template-columns:1fr auto; gap:3rem; align-items:center; }
+.r-hero-sub { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:end; max-width:900px; }
+
+/* NAV — already hidden via .nav-links at 900px */
+.nav-links { display:flex; }
+
+/* Prevent horizontal scroll on all pages */
+html, body { max-width:100%; overflow-x:hidden; }
+
+/* ── BREAKPOINT: tablet 900px ── */
+@media (max-width:900px) {
+  /* nav */
+  .nav-links { display:none !important; }
+  .mob-btn   { display:flex !important; }
+
+  /* two-col → one-col */
+  .r-2col   { grid-template-columns:1fr !important; gap:2.5rem !important; }
+  .r-cta    { grid-template-columns:1fr !important; gap:2rem !important; }
+  .r-hero-sub { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .grid-2col  { grid-template-columns:1fr !important; gap:2.5rem !important; }
+
+  /* CTA band button column stacks */
+  .cta-band .inner { grid-template-columns:1fr !important; }
+
+  /* page header reduce padding */
+  .ph { padding:4rem 1.25rem 3rem !important; }
+
+  /* sections reduce padding */
+  .section  { padding:3.5rem 1.25rem !important; }
+  .section-sm { padding:2rem 1.25rem !important; }
+  .cta-band { padding:3.5rem 1.25rem !important; }
+
+  /* industry leaders */
+  .il-header { grid-template-columns:1fr !important; gap:1.5rem !important; }
+  .il-footer { flex-direction:column !important; align-items:flex-start !important; }
+}
+
+/* ── BREAKPOINT: mobile 640px ── */
+@media (max-width:640px) {
+  /* 3-col → 1-col */
+  .r-3col { grid-template-columns:1fr !important; }
+
+  /* 4-col stats → 2×2 */
+  .r-4col { grid-template-columns:1fr 1fr !important; }
+
+  /* site cards: 4-col → 2-col (staggered offsets intentionally removed) */
+  .r-sites { grid-template-columns:1fr 1fr !important; }
+  .r-sites > *[style*="margin-top:1.5rem"] { margin-top:0 !important; }
+
+  /* hero title */
+  .hero-title { font-size:clamp(3rem,12vw,5rem) !important; }
+
+  /* featured event grid collapses */
+  .feat-event { grid-template-columns:1fr !important; }
+
+  /* hide watermark on mobile */
+  .hero-wm, .ph-wm, .sh-wm, .sh-num, .shwm, .shn { display:none !important; }
+
+  /* timeline: already handled by tl-outer rules, reinforce */
+  .tl-outer .tl-spine { left:16px; }
+  .tl-item { grid-template-columns:36px 1fr !important; }
+  .tl-spacer { display:none !important; }
+  .tl-dot { margin:1.2rem 0 0 !important; }
+
+  /* industry leaders grid: 1-col on small mobile */
+  .il-grid { background:transparent !important; gap:1px; }
+  .il-grid .il-card { border-bottom:1px solid var(--gray-200); }
+
+  /* partner logo grid 2-col */
+  .r-partners { grid-template-columns:repeat(2,1fr) !important; }
+
+  /* footer grid already auto-fit, just ensure padding */
+  footer { padding:3rem 1.25rem 1.5rem !important; }
+
+  /* button full-width in CTA */
+  .cta-band .btn { width:100%; justify-content:center; }
+
+  /* value cards already auto-fit, reduce gap */
+  .section { padding:2.5rem 1rem !important; }
+  .inner   { padding:0 !important; }
+
+  /* nav inner padding */
+  .nav-inner { padding:0 1rem !important; }
+}
+
+/* ── BREAKPOINT: small mobile 400px ── */
+@media (max-width:400px) {
+  .r-4col { grid-template-columns:1fr !important; }
+  .r-sites { grid-template-columns:1fr !important; }
+  .hero-title { font-size:clamp(2.6rem,11vw,4rem) !important; }
+  .shtitle { font-size:clamp(2.2rem,9vw,3.5rem) !important; }
+}
+
+@media(max-width:640px){
+  /* hero two-col body */
+  .r-hero-sub{grid-template-columns:1fr!important;gap:1.25rem!important}
+  /* stats bar 4-col → 2×2 */
+  .stats-bar .r-4col{grid-template-columns:1fr 1fr!important}
+  .stats-bar .r-4col>div{border-right:none!important;border-bottom:1px solid var(--gray-200)}
+  .stats-bar .r-4col>div:nth-child(odd){border-right:1px solid var(--gray-200)!important}
+  /* 4-col site cards → 1-col stacked */
+  .r-sites{grid-template-columns:1fr!important;gap:.75rem!important}
+  .r-sites>a[style*="margin-top:1.5rem"]{margin-top:0!important}
+  .r-sites>a{height:260px!important}
+  /* 3-col testimonials → 1-col */
+  .r-3col{grid-template-columns:1fr!important;gap:1rem!important}
+  /* who we are grid */
+  .r-2col{grid-template-columns:1fr!important;gap:2rem!important}
+  /* partner logos */
+  .r-partners-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:400px){
+  .r-sites>a{height:220px!important}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+<div class="nav-inner">
+  <a href="index.html" class="nav-logo">NY<span>LOVES</span>NANO</a>
+  <div class="nav-links">
+    <a href="about.html" class="nav-a">About</a>
+    <a href="partners.html" class="nav-a">Partners</a>
+    <a href="explore.html" class="nav-a">Explore NY</a>
+    <a href="events.html" class="nav-a">Events</a>
+    <div class="dd">
+      <a href="#" class="nav-a">Sites <svg style="width:10px;height:10px;display:inline;vertical-align:middle;opacity:.55" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+      <div class="dd-menu">
+        <a href="site-luther-forest.html">Luther Forest Technology Campus</a>
+        <a href="site-marcy.html">Marcy Nanocenter</a>
+        <a href="site-white-pine.html">White Pine Commerce Park</a>
+        <a href="site-wny-stamp.html">WNY STAMP</a>
+      </div>
+    </div>
+    <a href="asset-map.html" class="nav-a">Asset Map</a>
+    <a href="#" data-contact="email" class="btn btn-blue" style="margin-left:.5rem">Contact &#8594;</a>
+  </div>
+  <button id="mob-btn" class="mob-btn" aria-label="Menu"><span id="mb1"></span><span id="mb2"></span><span id="mb3"></span></button>
+</div>
+<div id="mob-menu">
+  <a href="about.html" class="mob-a">About</a>
+  <a href="partners.html" class="mob-a">Partners</a>
+  <a href="explore.html" class="mob-a">Explore NY</a>
+  <a href="events.html" class="mob-a">Events</a>
+  <div style="padding:.4rem 1.5rem .1rem;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8B94A8">Sites</div>
+  <a href="site-luther-forest.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Luther Forest</a>
+  <a href="site-marcy.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">Marcy Nanocenter</a>
+  <a href="site-white-pine.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">White Pine</a>
+  <a href="site-wny-stamp.html" class="mob-a" style="padding-left:2.5rem;font-size:.75rem">WNY STAMP</a>
+  <a href="asset-map.html" class="mob-a">Asset Map</a>
+  <div style="padding:1rem 1.5rem"><a href="#" data-contact="email" class="btn btn-blue" style="width:100%;justify-content:center">Contact &#8594;</a></div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-wm">NY</div>
+  <div class="hero-line"></div>
+  <div style="position:relative;flex:1;display:flex;align-items:center;max-width:1280px;margin:0 auto;width:100%;padding:7rem 1.5rem 4rem">
+    <div style="width:100%">
+      <div class="hero-tag" style="margin-bottom:1.5rem;opacity:0;animation:up .5s ease .1s forwards">New York State &nbsp;/&nbsp; Advanced Technology Ecosystem</div>
+      <h1 class="hero-title" style="margin-bottom:1.5rem;opacity:0;animation:up .7s ease .22s forwards">
+        The world<br>builds chips<br><em>here.</em>
+      </h1>
+      <div class="r-hero-sub" class="hero-grid">
+        <p class="hero-body" style="opacity:0;animation:up .7s ease .38s forwards">New York's high-tech corridor delivers research infrastructure, shovel-ready sites, workforce pipelines, and incentives that the world's leading semiconductor companies demand.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:.75rem;opacity:0;animation:up .7s ease .5s forwards">
+          <a href="about.html" class="btn btn-blue">Explore Ecosystem &#8594;</a>
+          <a href="asset-map.html" class="btn btn-white">&#8599; Asset Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- stats bar -->
+  <div class="stats-bar">
+    <div style="max-width:1280px;margin:0 auto;padding:0 1.5rem">
+      <div class="r-4col" style="border-top:none">
+        <div style="padding:1.5rem 1rem;border-right:1px solid var(--gray-200)" class="reveal"><div class="stat-num">$150<span class="stat-unit">B+</span></div><div class="stat-lbl">Committed Investment</div></div>
+        <div style="padding:1.5rem 1rem;border-right:1px solid var(--gray-200)" class="reveal d1"><div class="stat-num">4</div><div class="stat-lbl">Shovel-Ready Sites</div></div>
+        <div style="padding:1.5rem 1rem;border-right:1px solid var(--gray-200)" class="reveal d2"><div class="stat-num">450<span class="stat-unit">K+</span></div><div class="stat-lbl">Sq Ft Cleanroom</div></div>
+        <div style="padding:1.5rem 1rem" class="reveal d3"><div class="stat-num">Top<span class="stat-unit"> 3</span></div><div class="stat-lbl">Global R&D Hub</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="t-i">Semiconductor Manufacturing</span><span class="t-i">AI Hardware</span><span class="t-i">Advanced Packaging</span><span class="t-i">Quantum Computing</span><span class="t-i">Silicon Carbide</span><span class="t-i">High Performance Computing</span><span class="t-i">MEMS &amp; Sensors</span><span class="t-i">Photonics</span><span class="t-i">Machine Learning</span><span class="t-i">Autonomous Vehicles</span><span class="t-i">Medical Devices</span>
+    <span class="t-i">Semiconductor Manufacturing</span><span class="t-i">AI Hardware</span><span class="t-i">Advanced Packaging</span><span class="t-i">Quantum Computing</span><span class="t-i">Silicon Carbide</span><span class="t-i">High Performance Computing</span><span class="t-i">MEMS &amp; Sensors</span><span class="t-i">Photonics</span><span class="t-i">Machine Learning</span><span class="t-i">Autonomous Vehicles</span><span class="t-i">Medical Devices</span>
+  </div>
+</div>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem" class="section" style="background:var(--white)">
+  <div class="inner">
+    <div class="r-2col" style="gap:4rem;align-items:end;margin-bottom:3.5rem">
+      <div class="reveal">
+        <div class="sec-tag" style="margin-bottom:1.25rem">The Ecosystem</div>
+        <h2 class="sec-h2">Built for the technologies<br>that define tomorrow.</h2>
+      </div>
+      <p class="body-text reveal d2" style="max-width:420px">New York's semiconductor ecosystem is a fully integrated corridor from R&amp;D to high-volume manufacturing — architected over decades by the state, universities, and global industry in concert.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem">
+      <div class="cap p-7 reveal" style="padding:1.75rem">
+        <div class="cap-num">01</div>
+        <div class="sec-h3" style="font-size:1.1rem;margin:.25rem 0 .75rem">R&amp;D Infrastructure</div>
+        <p class="body-text" style="font-size:.82rem">SUNY Poly, Albany NanoTech Complex, and NY CREATES provide direct access to EUV lithography and process development at cutting-edge scale.</p>
+      </div>
+      <div class="cap reveal d1" style="padding:1.75rem">
+        <div class="cap-num">02</div>
+        <div class="sec-h3" style="font-size:1.1rem;margin:.25rem 0 .75rem">Mega Sites</div>
+        <p class="body-text" style="font-size:.82rem">Four pre-permitted, fully serviced sites — Luther Forest, Marcy, White Pine, and WNY STAMP — ready for advanced fabs at global scale.</p>
+      </div>
+      <div class="cap reveal d2" style="padding:1.75rem">
+        <div class="cap-num">03</div>
+        <div class="sec-h3" style="font-size:1.1rem;margin:.25rem 0 .75rem">Talent Pipeline</div>
+        <p class="body-text" style="font-size:.82rem">A coordinated statewide program delivers thousands of semiconductor-trained engineers and technicians to industry each year.</p>
+      </div>
+      <div class="cap reveal d3" style="padding:1.75rem">
+        <div class="cap-num">04</div>
+        <div class="sec-h3" style="font-size:1.1rem;margin:.25rem 0 .75rem">Incentives</div>
+        <p class="body-text" style="font-size:.82rem">Empire State Development's tax credits, green energy pricing, and capital grants deliver among the most compelling economics in North America.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITES -->
+<section id="sites" class="section" style="background:var(--gray-50);border-top:1px solid var(--gray-200)">
+  <div class="inner">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:3rem" class="reveal">
+      <div><div class="sec-tag" style="margin-bottom:1.25rem">Strategic Locations</div><h2 class="sec-h2">Four sites.<br>Infinite scale.</h2></div>
+      <a href="asset-map.html" class="btn btn-blue">View Asset Map &#8594;</a>
+    </div>
+    <div class="r-sites" class="r-sites" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+
+      <a href="site-luther-forest.html" class="sc reveal" style="height:400px;transition-delay:0s">
+        <div class="sc-bg" style="background:linear-gradient(155deg,var(--blue-dk),var(--blue))"></div>
+        <div style="position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) 1px,transparent 1px,transparent 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) 1px,transparent 1px,transparent 32px)"></div>
+        <div class="sc-ov"></div><div class="sc-nbg">01</div>
+        <div style="position:absolute;inset:0;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end">
+          <div class="sc-loc">Saratoga County, NY</div>
+          <div class="sc-n">Luther Forest<br>Technology Campus</div>
+          <div class="sc-desc">1,450 acres · GlobalFoundries Fab 8</div>
+          <div class="sc-cta">Learn more <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <a href="site-marcy.html" class="sc reveal d1" style="height:400px;margin-top:1.5rem">
+        <div class="sc-bg" style="background:linear-gradient(155deg,#0a2558,var(--blue))"></div>
+        <div style="position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) 1px,transparent 1px,transparent 32px),repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.4) 1px,transparent 1px,transparent 32px)"></div>
+        <div class="sc-ov"></div><div class="sc-nbg">02</div>
+        <div style="position:absolute;inset:0;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end">
+          <div class="sc-loc">Oneida County, NY</div>
+          <div class="sc-n">Marcy<br>Nanocenter</div>
+          <div class="sc-desc">480 acres · Fab-ready infrastructure</div>
+          <div class="sc-cta">Learn more <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <a href="site-white-pine.html" class="sc reveal d2" style="height:400px">
+        <div class="sc-bg" style="background:linear-gradient(155deg,#071e46,#0D2F6E)"></div>
+        <div style="position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.3) 1px,transparent 1px,transparent 22px)"></div>
+        <div class="sc-ov"></div><div class="sc-nbg">03</div>
+        <div style="position:absolute;inset:0;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end">
+          <div class="sc-loc">Jefferson County, NY</div>
+          <div class="sc-n">White Pine<br>Commerce Park</div>
+          <div class="sc-desc">1,800+ acres · Strategic logistics hub</div>
+          <div class="sc-cta">Learn more <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <a href="site-wny-stamp.html" class="sc reveal d3" style="height:400px;margin-top:1.5rem">
+        <div class="sc-bg" style="background:linear-gradient(155deg,#0a2558,#132e65)"></div>
+        <div style="position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.3) 1px,transparent 1px,transparent 22px)"></div>
+        <div class="sc-ov"></div><div class="sc-nbg">04</div>
+        <div style="position:absolute;inset:0;padding:1.5rem;display:flex;flex-direction:column;justify-content:flex-end">
+          <div class="sc-loc">Erie County, NY</div>
+          <div class="sc-n">WNY<br>STAMP</div>
+          <div class="sc-desc">1,250 acres · W. NY Advanced Mfg. Park</div>
+          <div class="sc-cta">Learn more <svg width="10" height="10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--white)">
+  <div class="inner">
+    <div class="sec-tag reveal" style="margin-bottom:1.25rem">Industry Voices</div>
+    <h2 class="sec-h2 reveal d1" style="margin-bottom:3.5rem;max-width:700px">The world's leaders<br>have chosen New York.</h2>
+    <div class="r-3col" style="display:grid;gap:1.5rem">
+
+      <div class="q reveal" style="padding:2rem;transition-delay:0s">
+        <div class="q-mk" style="margin-bottom:.25rem">"</div>
+        <p class="body-text" style="font-style:italic;margin-bottom:1.5rem">Silicon carbide is one of the most pivotal technologies of our time. This state-of-the-art facility builds on our 30-year heritage of commercializing breakthrough technologies.</p>
+        <div style="border-top:1px solid var(--gray-200);padding-top:1rem;display:flex;align-items:center;gap:.75rem">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:rgba(20,70,160,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;color:var(--blue);flex-shrink:0">GL</div>
+          <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-900)">Gregg Lowe</div><div style="font-size:.72rem;color:var(--gray-400)">CEO, Cree</div></div>
+        </div>
+      </div>
+
+      <div class="q reveal d1" style="padding:2rem">
+        <div class="q-mk" style="margin-bottom:.25rem">"</div>
+        <p class="body-text" style="font-style:italic;margin-bottom:1.5rem">The groundbreaking work here reflects IBM's long-term commitment to inventing the future of microelectronics — driving the next generation of chips and a new era of computing.</p>
+        <div style="border-top:1px solid var(--gray-200);padding-top:1rem;display:flex;align-items:center;gap:.75rem">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:rgba(20,70,160,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;color:var(--blue);flex-shrink:0">JK</div>
+          <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-900)">Dr. John Kelly</div><div style="font-size:.72rem;color:var(--gray-400)">SVP Research, IBM</div></div>
+        </div>
+      </div>
+
+      <div class="q reveal d2" style="padding:2rem">
+        <div class="q-mk" style="margin-bottom:.25rem">"</div>
+        <p class="body-text" style="font-style:italic;margin-bottom:1.5rem">The META Center creates a world-class innovation platform — accelerating innovation from materials to systems. We're excited about building these capabilities in New York.</p>
+        <div style="border-top:1px solid var(--gray-200);padding-top:1rem;display:flex;align-items:center;gap:.75rem">
+          <div style="width:2rem;height:2rem;border-radius:50%;background:rgba(20,70,160,.1);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.72rem;color:var(--blue);flex-shrink:0">GD</div>
+          <div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--gray-900)">Gary Dickerson</div><div style="font-size:.72rem;color:var(--gray-400)">CEO, Applied Materials</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section" style="background:var(--gray-50);border-top:1px solid var(--gray-200)">
+  <div class="inner" class="r-2col" style="gap:5rem">
+    <div class="reveal">
+      <div class="sec-tag" style="margin-bottom:1.25rem">Who We Are</div>
+      <h2 class="sec-h2" style="margin-bottom:1.25rem">A coordinated force for semiconductor leadership.</h2>
+      <p class="body-text" style="margin-bottom:1rem">NY Loves Nano is a consortium of economic development organizations, academic institutions, and technology suppliers united to position New York as the global capital of semiconductor innovation.</p>
+      <p class="body-text" style="margin-bottom:2rem">Home to GlobalFoundries, SUNY Poly, Tokyo Electron, Applied Materials, IBM, LAM Research, and On Semiconductor — New York has built the only true end-to-end semiconductor ecosystem in the Western Hemisphere.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+        <a href="about.html" class="btn btn-blue">Our Story &#8594;</a>
+        <a href="partners.html" class="btn btn-outline">Our Partners</a>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-400);margin-bottom:.85rem">Ecosystem Members</div>
+      <div class="r-3col" style="display:grid;gap:1px;background:var(--gray-200)">
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">GlobalFoundries</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">IBM Research</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Applied Materials</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Tokyo Electron</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">LAM Research</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">On Semiconductor</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">SUNY Poly</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">NY CREATES</div>
+        <div style="background:#fff;padding:1rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Empire State Dev.</div>
+      </div>
+      <a href="partners.html" style="display:inline-flex;align-items:center;gap:.3rem;margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)">View All Partners &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS LOGOS -->
+<section id="partners" style="background:var(--white);border-top:1px solid var(--gray-200);padding:3rem 0">
+
+  <!-- Label -->
+  <div style="text-align:center;margin-bottom:2rem;padding:0 1.5rem">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gray-400)" class="reveal">Consortium Partners</div>
+  </div>
+
+  <!-- Marquee track — fade edges via mask -->
+  <div class="logo-marquee-wrap">
+    <div class="logo-marquee-track" id="logo-track">
+
+      <!-- Set A -->
+      <a href="http://www.ceg.org/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/CEG.png" alt="Center for Economic Growth"/></a>
+      <a href="https://esd.ny.gov/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/NYESD.png" alt="Empire State Development"/></a>
+      <a href="https://www.rochesterbiz.com/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/gre.jpg" alt="Greater Rochester Enterprise"/></a>
+      <a href="https://www.gcedc.com/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/gennessee.png" alt="Genesee County Economic Development"/></a>
+      <a href="https://buffaloniagara.org/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/bn.jpg" alt="Invest Buffalo Niagara"/></a>
+      <a href="https://www.mvedge.org/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/mve.png" alt="Mohawk Valley Edge"/></a>
+      <a href="http://www.shovelready.com" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/ng.gif" alt="National Grid"/></a>
+      <a href="https://sunypoly.edu/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/sunypoly.jpg" alt="SUNY Polytechnic Institute"/></a>
+      <a href="https://www.ongoved.com/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/onon.jpeg" alt="Onondaga County"/></a>
+      <a href="https://www.nyseg.com/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/generic/NYSEG RGE.jpg" alt="NYSEG / RG&E"/></a>
+      <a href="https://ny-creates.org/" target="_blank" class="logo-slide"><img src="https://www.nylovesnano.com/img/projects/NY-CREATES.png" alt="NY CREATES"/></a>
+
+      <!-- Set B — exact duplicate for seamless loop -->
+      <a href="http://www.ceg.org/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/CEG.png" alt=""/></a>
+      <a href="https://esd.ny.gov/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/NYESD.png" alt=""/></a>
+      <a href="https://www.rochesterbiz.com/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/gre.jpg" alt=""/></a>
+      <a href="https://www.gcedc.com/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/gennessee.png" alt=""/></a>
+      <a href="https://buffaloniagara.org/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/bn.jpg" alt=""/></a>
+      <a href="https://www.mvedge.org/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/mve.png" alt=""/></a>
+      <a href="http://www.shovelready.com" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/ng.gif" alt=""/></a>
+      <a href="https://sunypoly.edu/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/sunypoly.jpg" alt=""/></a>
+      <a href="https://www.ongoved.com/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/onon.jpeg" alt=""/></a>
+      <a href="https://www.nyseg.com/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/generic/NYSEG RGE.jpg" alt=""/></a>
+      <a href="https://ny-creates.org/" target="_blank" class="logo-slide" aria-hidden="true"><img src="https://www.nylovesnano.com/img/projects/NY-CREATES.png" alt=""/></a>
+
+    </div>
+  </div>
+
+  <!-- "View all" link -->
+  <div style="text-align:center;margin-top:2rem;padding:0 1.5rem">
+    <a href="partners.html" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:.35rem">
+      View All Partners &#8594;
+    </a>
+  </div>
+
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="inner" class="r-cta" style="position:relative">
+    <div class="reveal">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.85rem">Begin Your Journey</div>
+      <h2 class="cta-title" style="margin-bottom:1rem">Ready to build<br>the future<br>in New York?</h2>
+      <p class="body-text" style="color:rgba(255,255,255,.5);max-width:460px">Whether you're evaluating sites, seeking research partnerships, or planning a capital investment — our team is ready to move at your pace.</p>
+    </div>
+    <div class="reveal d2" style="display:flex;flex-direction:column;gap:.85rem;flex-shrink:0">
+      <a href="#" data-contact="email" class="btn btn-blue">Contact Our Team &#8594;</a>
+      <a href="asset-map.html" class="btn btn-white">&#8599; Explore Asset Map</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+<div class="ft-inner">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2.5rem;margin-bottom:3rem">
+    <div>
+      <a href="index.html" class="ft-logo">NY<span>LOVES</span>NANO</a>
+      <p class="ft-a" style="font-size:.8rem;line-height:1.7;max-width:220px">A consortium uniting New York's semiconductor and nanotech ecosystem for global leadership.</p>
+    </div>
+    <div>
+      <div class="ft-h">Explore</div>
+      <a href="about.html" class="ft-a">About Us</a>
+      <a href="partners.html" class="ft-a">Partners</a>
+      <a href="explore.html" class="ft-a">Explore New York</a>
+      <a href="events.html" class="ft-a">Events</a>
+      <a href="asset-map.html" class="ft-a">Asset Map</a>
+    </div>
+    <div>
+      <div class="ft-h">Sites</div>
+      <a href="site-luther-forest.html" class="ft-a">Luther Forest Campus</a>
+      <a href="site-marcy.html" class="ft-a">Marcy Nanocenter</a>
+      <a href="site-white-pine.html" class="ft-a">White Pine Commerce Park</a>
+      <a href="site-wny-stamp.html" class="ft-a">WNY STAMP</a>
+    </div>
+    <div>
+      <div class="ft-h">Contact</div>
+      <p class="ft-a" style="font-size:.8rem;line-height:1.7">111 Washington Ave.<br>Albany, New York 12210</p>
+      <a href="#" data-contact="phone" class="ft-a" style="font-family:'Barlow Condensed',sans-serif;font-weight:600">+1 518 426 4058</a>
+      <a href="#" data-contact="email" class="ft-a">info&#64;nysedc.org</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem">
+    <span class="ft-a" style="font-size:.7rem">&#169; 2026 NY Loves Nano &#183; All Rights Reserved</span>
+    <span class="ft-a" style="font-size:.7rem">A New York State Economic Development Initiative</span>
+  </div>
+</div>
+</footer>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('shadow',window.scrollY>60);},{passive:true});
+  var mb=document.getElementById('mob-btn'),mm=document.getElementById('mob-menu'),mo=false;
+  if(mb)mb.addEventListener('click',function(){
+    mo=!mo;mm.classList.toggle('open',mo);
+    document.getElementById('mb1').style.transform=mo?'rotate(45deg) translateY(7px)':'';
+    document.getElementById('mb2').style.opacity=mo?'0':'1';
+    document.getElementById('mb3').style.transform=mo?'rotate(-45deg) translateY(-7px)':'';
+  });
+  if(mm)mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    mo=false;mm.classList.remove('open');
+    document.getElementById('mb1').style.transform='';
+    document.getElementById('mb2').style.opacity='1';
+    document.getElementById('mb3').style.transform='';
+  });});
+  document.querySelectorAll('.dd').forEach(function(dd){
+    var t;
+    dd.addEventListener('mouseenter',function(){clearTimeout(t);dd.classList.add('open');});
+    dd.addEventListener('mouseleave',function(){t=setTimeout(function(){dd.classList.remove('open');},120);});
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+  },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  document.querySelectorAll('[data-contact]').forEach(function(el){
+    if(el.dataset.contact==='email'){el.href='mailto:info@nysedc.org';}
+    if(el.dataset.contact==='phone'){el.href='tel:15184264058';}
+  });
+})();
+</script>
+</body>
+</html>
